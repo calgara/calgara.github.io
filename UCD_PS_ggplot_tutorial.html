@@ -1,0 +1,1572 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.10.18">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Introduction to The Grammar of Graphics (ggplot) &amp; Data Visualization – Carlos Algara</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b85bc7c33db8c58e0ec93c3465666fed.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-64a204ab8560d761af7679ceaba22944.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-0280520f46697712b3e7fa26adcc2dab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-9baea2caf7360a17a4670a861cc98faf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="site_libs/bootstrap/bootstrap-0280520f46697712b3e7fa26adcc2dab.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-BSHV58HW4C"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-BSHV58HW4C', { 'anonymize_ip': true});
+</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="nav-fixed quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Carlos Algara</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./cv.html"> 
+<span class="menu-text">CV</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="./publications.html">
+ <span class="dropdown-text">Publications</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./wip.html">
+ <span class="dropdown-text">Work in Progress</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-portals" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data Portals</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-data-portals">    
+        <li>
+    <a class="dropdown-item" href="./senate_candidate_quality.html">
+ <span class="dropdown-text">U.S. Senate Candidate Data</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-teaching" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Teaching</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-teaching">    
+        <li>
+    <a class="dropdown-item" href="./teaching.html">
+ <span class="dropdown-text">Teaching Resources</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./UCD_PS_ggplot_tutorial.html">
+ <span class="dropdown-text">ggplot Data Visualization Tutorial</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./media.html"> 
+<span class="menu-text">Media</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About Me</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar"><div class="quarto-margin-header"><div class="margin-header-item">
+<div class="profile" itemscope="" itemtype="https://schema.org/Person">
+  <div class="profile-avatar">
+    <img src="./images/profile.jpg" alt="Carlos Algara" itemprop="image">
+  </div>
+  <div class="profile-content">
+    <h3 class="profile-name" itemprop="name">Carlos Algara</h3>
+    <p class="profile-bio" itemprop="description">
+      Mary Toepelt Nicolai &amp; George S. Blair Assistant Professor of Politics &amp; Policy,
+      Claremont Graduate University
+    </p>
+  </div>
+  <ul class="profile-links">
+    <li><i class="bi bi-geo-alt-fill" aria-hidden="true"></i> Claremont, CA</li>
+    <li><a href="https://www.cgu.edu/school/ssspe/faculty/"><i class="bi bi-bank2" aria-hidden="true"></i> CGU</a></li>
+    <li><a href="mailto:carlos.algara@cgu.edu"><i class="bi bi-envelope-fill" aria-hidden="true"></i> Email</a></li>
+    <li><a href="https://scholar.google.com/citations?user=AJASqUMAAAAJ&amp;hl=en&amp;oi=ao"><i class="bi bi-mortarboard-fill" aria-hidden="true" style="color:#4285f4"></i> Google Scholar</a></li>
+    <li><a href="https://dataverse.harvard.edu/dataverse/carlosalgara"><i class="bi bi-database-fill" aria-hidden="true" style="color:#a51c30"></i> Dataverse</a></li>
+    <li><a href="https://orcid.org/0000-0002-7820-9109"><i class="bi" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 256 256" width="1em" height="1em" style="vertical-align:-0.125em"><circle cx="128" cy="128" r="128" fill="#a6ce39"></circle><path fill="#fff" d="M86.3 186.2H70.9V79.1h15.4v107.1zM108.9 79.1h41.6c39.6 0 57 28.3 57 53.6 0 27.5-21.5 53.6-56.8 53.6h-41.8V79.1zm15.4 93.3h24.5c34.9 0 42.9-26.5 42.9-39.7 0-21.5-13.7-39.7-43.7-39.7h-23.7v79.4zM88.7 56.8c0 5.5-4.5 10.1-10.1 10.1s-10.1-4.6-10.1-10.1c0-5.6 4.5-10.1 10.1-10.1s10.1 4.6 10.1 10.1z"></path></svg></i> ORCID</a></li>
+    <li><a href="https://www.linkedin.com/in/carlos-algara-3abb3372/"><i class="bi bi-linkedin" aria-hidden="true" style="color:#0a66c2"></i> LinkedIn</a></li>
+    <li><a href="https://bsky.app/profile/algaraca.bsky.social"><i class="bi" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewbox="0 0 16 16" width="1em" height="1em" fill="#1185fe" style="vertical-align:-0.125em"><path d="M3.468 1.948C5.303 3.325 7.276 6.118 8 7.616c.725-1.498 2.698-4.29 4.532-5.668C13.855.955 16 .186 16 2.632c0 .489-.28 4.105-.444 4.692-.572 2.04-2.653 2.561-4.504 2.246 3.236.551 4.06 2.375 2.281 4.2-3.376 3.464-4.852-.87-5.23-1.98-.07-.204-.103-.3-.103-.218 0-.081-.033.014-.103.218-.378 1.11-1.854 5.444-5.23 1.98-1.778-1.825-.955-3.65 2.28-4.2-1.85.315-3.932-.205-4.503-2.246C.28 6.737 0 3.12 0 2.632 0 .186 2.145.955 3.468 1.948"></path></svg></i> Bluesky</a></li>
+  </ul>
+</div>
+
+</div></div>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Introduction to The Grammar of Graphics (ggplot) &amp; Data Visualization</h1>
+<p class="subtitle lead">Programming &amp; Methods Resources Workshop</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="mailto:calgara@ucdavis.edu">Carlos Algara</a>, <a href="mailto:rbelden@ucdavis.edu">Cory Struthers (Belden)</a>, &amp; <a href="mailto:jajack@ucdavis.edu">Jaime Jackson</a> · May 25, 2018</p>
+<p>To replicate the following tutorial, you can find the replication code &amp; data here: <strong><em><a href="UCD_PS_ggplot_workshop_replication_code.R">R script</a></em></strong> &amp; <strong><em><a href="ggplot_tutorial.Rdata">Tutorial Data in R Environment form</a></em></strong>.</p>
+<section id="general-overview-of-ggplot-tutorial" class="level2">
+<h2 class="anchored" data-anchor-id="general-overview-of-ggplot-tutorial"><em>General Overview of <code>ggplot</code> Tutorial</em></h2>
+<p>The basic logic (&amp; relative advantages) behind the ggplot coding interface can be summarized in the following key points:</p>
+<ul>
+<li><p>Consistent langugage underlies the code, commonly referred to as the ``grammar of graphics’’ (Wilkinson 2005)</p></li>
+<li><p>Very flexible programming which can, with few changes, be used to create multiple types of data visualization. For example, it takes one simple section of code to change a bar chart to a line graph.</p></li>
+<li><p>Many themes are available to polish and cutomize your high resolution plots.</p></li>
+<li><p>Most importantly, for our purposes, <code>ggplot</code> code is fully intergrated in the <code>R</code> computing environment. What this means is that we can derive multiple quantities of interest (descriptive statistics, model output, post-estimated model quantities of interest, etc.) using various packages and plot them using <code>ggplot</code></p></li>
+<li><p><strong><em>HUGE</em></strong>, I’m talking HUGE, user community dedicated to providing crowd sourced code for whatever cutomization you seek in the <code>ggplot</code> environment.</p></li>
+</ul>
+<p>In this tutorial, I will provide an applied tutorial to understanding the logic of the <code>ggplot</code> language while completing the following tasks:</p>
+<ol type="1">
+<li><p>Plotting descriptive distributions of key variables (histograms, density plots, bar charts, dot plots)</p></li>
+<li><p>Plotting simple bivariate relationships of interest with appropriate measures of uncertainty around estimates (scatterplots, difference of means bar charts, boxplots)</p></li>
+<li><p>Plotting model quantities of interests that provide for a graphical interpretation of our empirical work rather than tables. We will make coefficient plots articulating model output, plots articulating interactive relationships of interest, and post-estimation plots of interest (predicted probabilities from a logistic regerssion, marginal effects plots).</p></li>
+<li><p>Basic preview to graphic add-ons to <code>ggplot</code> which provides for spatial mapping and plotting of social networks.</p></li>
+</ol>
+</section>
+<section id="plotting-descriptives" class="level2">
+<h2 class="anchored" data-anchor-id="plotting-descriptives"><em>Plotting Descriptives</em></h2>
+<p>For this example, let’s tackle a problem plaguing the nature of ideological representation and congruence between the mass public and their elected elites (see <a href="http://www.jstor.org/stable/2110458?seq=1#page_scan_tab_contents">Achen’s (1978)</a> critique of the infamous <a href="http://www.jstor.org/stable/1952717?seq=1#page_scan_tab_contents">Miller &amp; Stokes (1963)</a> study as a primer on the methodological problem). Let’s start by loading, exploring the data, and walking through some examples of plotting describtive data.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2) <span class="co"># Load ggplot2</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(plyr) <span class="co"># Loaad plyr, which provides tools for summarizing data</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readstata13) <span class="co"># Load readstata13 to read Stata Files</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr) <span class="co"># Loaad dplyr, which provides tools that I always use, like as_tibble</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(reshape) <span class="co"># Load reshape, which provides for the melt function needed for data manipulation.</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="fu">load</span>(<span class="st">"/Users/caalgara/Desktop/carlos_school/PhD_UC Davis/Dissertation Project/Ch2_Electoral_Implications_Approval/Aldrich_McKelvey_Scaling/Aldrich_McKelvey_Scaling_2008_2016_Positions_Results.Rdata"</span>) <span class="co"># Load R environment containing various estimations of candidate &amp; citizen ideological ideal points from 2008-2016.</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Let's explore the nature of ideological preferences in the American electorate over time!</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">as_tibble</span>(rescaled_overtime_idealpts_2008_2016))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # A tibble: 262,896 × 10
+##    year  case_id year_district_id intercept aldmck_weight_parameter idealpt
+##    &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;                &lt;dbl&gt;                   &lt;dbl&gt;   &lt;dbl&gt;
+##  1 2008  112     2008 NY14           -0.653                   0.218   0.218
+##  2 2008  11212   2008 CA23           -2.18                    0.435  -1.31 
+##  3 2008  11488   2008 WA8            -0.943                   0.354   1.18 
+##  4 2008  11710   2008 MA2            -0.843                   0.281   0.562
+##  5 2008  11902   2008 IL10           -3.05                    0.653  -0.435
+##  6 2008  12118   2008 MI15           -1.41                    0.326  -1.09 
+##  7 2008  12517   2008 CA43           -0.957                   0.261  -0.696
+##  8 2008  127     2008 NY22           -1.32                    0.331  -0.994
+##  9 2008  1300    2008 CA7            -1.09                    0.326  -0.435
+## 10 2008  13717   2008 NC4            -1.09                    0.653   2.83 
+## # ℹ 262,886 more rows
+## # ℹ 4 more variables: selfplace &lt;dbl&gt;, polinfo &lt;dbl&gt;,
+## #   idealpts_linear_map_overtime &lt;dbl&gt;, pid7 &lt;chr&gt;</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Huge data frame of scaled Aldrich-McKelvey ideal points for each CCES respondent from 2008-2016. For more information on the method deriving these scaled ideal points, see Ramey (2016).</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Of course, countless studies suggest that the distribution of ideological preferences of the mass public is unimodal. Let's make a density plot to see if this is the case.</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>rescaled_overtime_idealpts_2008_2016,<span class="fu">aes</span>(<span class="at">x=</span>idealpt))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/r-1.png" class="img-fluid" width="672"></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Not so fast my dude. We have to learn to crawl before we run, what happened?</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Now that we have some knowledge and have to specify our density plot aestic, let's get to work &amp; make our plot!</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>rescaled_overtime_idealpts_2008_2016,<span class="fu">aes</span>(<span class="at">x=</span>idealpt)) <span class="sc">+</span> <span class="fu">geom_density</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/r-2.png" class="img-fluid" width="672"></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Success! But there might be evidence that the distribution of ideological preferences might be trimodal. That is, clear partisan cleavages with respect to ideological preferences. Let's explore this possibility by first coding partisan preferences</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>rescaled_overtime_idealpts_2008_2016<span class="sc">$</span>pid3 <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(rescaled_overtime_idealpts_2008_2016<span class="sc">$</span>pid7 <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Lean Republican"</span>,<span class="st">"Not very strong Republican"</span>,<span class="st">"Strong Republican"</span>),<span class="st">"Republican"</span>,<span class="fu">ifelse</span>(rescaled_overtime_idealpts_2008_2016<span class="sc">$</span>pid7 <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Lean Democrat"</span>,<span class="st">"Not very strong Democrat"</span>,<span class="st">"Strong Democrat"</span>),<span class="st">"Democrat"</span>,<span class="fu">ifelse</span>(rescaled_overtime_idealpts_2008_2016<span class="sc">$</span>pid7 <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Independent"</span>),<span class="st">"Independent"</span>,<span class="cn">NA</span>)))</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">as_tibble</span>(rescaled_overtime_idealpts_2008_2016)) <span class="co"># Let's check it out</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # A tibble: 262,896 × 11
+##    year  case_id year_district_id intercept aldmck_weight_parameter idealpt
+##    &lt;chr&gt; &lt;chr&gt;   &lt;chr&gt;                &lt;dbl&gt;                   &lt;dbl&gt;   &lt;dbl&gt;
+##  1 2008  112     2008 NY14           -0.653                   0.218   0.218
+##  2 2008  11212   2008 CA23           -2.18                    0.435  -1.31 
+##  3 2008  11488   2008 WA8            -0.943                   0.354   1.18 
+##  4 2008  11710   2008 MA2            -0.843                   0.281   0.562
+##  5 2008  11902   2008 IL10           -3.05                    0.653  -0.435
+##  6 2008  12118   2008 MI15           -1.41                    0.326  -1.09 
+##  7 2008  12517   2008 CA43           -0.957                   0.261  -0.696
+##  8 2008  127     2008 NY22           -1.32                    0.331  -0.994
+##  9 2008  1300    2008 CA7            -1.09                    0.326  -0.435
+## 10 2008  13717   2008 NC4            -1.09                    0.653   2.83 
+## # ℹ 262,886 more rows
+## # ℹ 5 more variables: selfplace &lt;dbl&gt;, polinfo &lt;dbl&gt;,
+## #   idealpts_linear_map_overtime &lt;dbl&gt;, pid7 &lt;chr&gt;, pid3 &lt;chr&gt;</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>rescaled_overtime_idealpts_2008_2016,<span class="fu">aes</span>(<span class="at">x=</span>idealpt,<span class="at">color=</span>pid3)) <span class="sc">+</span> <span class="fu">geom_density</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/r-3.png" class="img-fluid" width="672"></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Urgh, good start but pretty ugly and nowhere close to publication quality. Let's make this prettier by factoring out our pid3 and getting rid of "NA".</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>rescaled_overtime_idealpts_2008_2016<span class="sc">$</span>pid3 <span class="ot">&lt;-</span> <span class="fu">factor</span>(rescaled_overtime_idealpts_2008_2016<span class="sc">$</span>pid3,<span class="at">levels=</span><span class="fu">c</span>(<span class="st">"Democrat"</span>,<span class="st">"Independent"</span>,<span class="st">"Republican"</span>))</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">str</span>(rescaled_overtime_idealpts_2008_2016<span class="sc">$</span>pid3))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>##  Factor w/ 3 levels "Democrat","Independent",..: 2 1 3 2 1 1 1 1 1 3 ...
+## NULL</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Let's make a really pretty plot showing partisan differences.</span></span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">subset</span>(rescaled_overtime_idealpts_2008_2016,rescaled_overtime_idealpts_2008_2016<span class="sc">$</span>pid3 <span class="sc">!=</span> <span class="st">"Independent"</span>),<span class="fu">aes</span>(<span class="at">x=</span>idealpt,<span class="at">fill =</span> pid3))<span class="sc">+</span> <span class="fu">geom_density</span>(<span class="at">alpha=</span>.<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">scale_fill_manual</span>(<span class="st">""</span>,<span class="at">values =</span><span class="fu">c</span>(<span class="st">"blue"</span>,<span class="st">"red"</span>)) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="st">"Aldrich-McKelvey Ideological Placement (Liberal-Conservative)"</span>,<span class="at">breaks=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">4</span>,<span class="dv">0</span>,<span class="dv">4</span>),<span class="at">limits=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">4</span>,<span class="dv">4</span>),<span class="at">labels=</span><span class="fu">c</span>(<span class="st">"-4"</span>,<span class="st">"0"</span>,<span class="st">"4"</span>)) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="st">"Density"</span>,<span class="at">expand=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>)) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="fu">c</span>(<span class="fl">0.10</span>, <span class="fl">0.90</span>), <span class="at">legend.box.just =</span> <span class="st">"left"</span>, <span class="at">legend.key.size =</span> <span class="fu">unit</span>(<span class="dv">1</span>,<span class="st">"line"</span>), <span class="at">legend.key =</span> <span class="fu">element_rect</span>(<span class="at">size =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">'white'</span>), <span class="at">legend.text.align =</span> <span class="dv">0</span>, <span class="at">legend.box =</span> <span class="st">"horizontal"</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">panel.grid.major =</span> <span class="fu">element_blank</span>(), <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>())</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/r-4.png" class="img-fluid" width="672"></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># This is cool, let's do House candidates! First, let's check the data frame.</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">as_tibble</span>(aldmck_congress))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # A tibble: 1,900 × 6
+##    district placement.dem_pty_li…¹ placement.rep_pty_li…² placement.dem_hse_li…³
+##    &lt;chr&gt;                     &lt;dbl&gt;                  &lt;dbl&gt;                  &lt;dbl&gt;
+##  1 AK1                      -0.390                  0.816               -0.287  
+##  2 AL5                      -0.390                  0.816               -0.115  
+##  3 AL3                      -0.390                  0.816               -0.234  
+##  4 AL2                      -0.390                  0.816                0.0107 
+##  5 AL4                      -0.390                  0.816                0.0506 
+##  6 AZ1                      -0.390                  0.816               -0.00825
+##  7 AZ2                      -0.390                  0.816                0.0454 
+##  8 AZ3                      -0.390                  0.816               -0.246  
+##  9 AZ4                      -0.390                  0.816               -0.132  
+## 10 AZ5                      -0.390                  0.816               -0.209  
+## # ℹ 1,890 more rows
+## # ℹ abbreviated names: ¹​placement.dem_pty_libcon_placement,
+## #   ²​placement.rep_pty_libcon_placement, ³​placement.dem_hse_libcon_placement
+## # ℹ 2 more variables: placement.rep_hse_libcon_placement &lt;dbl&gt;, year &lt;dbl&gt;</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Oh no, we have to manipulate the dataframe. Urgh, bummer, but easy!</span></span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>house_candidates <span class="ot">&lt;-</span> <span class="fu">subset</span>(aldmck_congress,<span class="at">select=</span><span class="fu">c</span>(<span class="st">"year"</span>,<span class="st">"district"</span>,<span class="st">"placement.dem_hse_libcon_placement"</span>,<span class="st">"placement.rep_hse_libcon_placement"</span>)) <span class="co"># Extract the variables you want</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>house_candidates <span class="ot">&lt;-</span> <span class="fu">melt</span>(house_candidates,<span class="at">id=</span><span class="fu">c</span>(<span class="st">"year"</span>,<span class="st">"district"</span>)) <span class="co"># Melt the dataframe from wide to long!</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(<span class="fu">table</span>(house_candidates<span class="sc">$</span>variable)) <span class="co"># We have one variable with a string variable indicating candidate type.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## 
+## placement.dem_hse_libcon_placement placement.rep_hse_libcon_placement 
+##                               1900                               1900</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>house_candidates<span class="sc">$</span>variable <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(house_candidates<span class="sc">$</span>variable <span class="sc">==</span> <span class="st">"placement.dem_hse_libcon_placement"</span>,<span class="st">"Democrat"</span>,<span class="fu">ifelse</span>(house_candidates<span class="sc">$</span>variable <span class="sc">==</span> <span class="st">"placement.rep_hse_libcon_placement"</span>,<span class="st">"Republican"</span>,<span class="cn">NA</span>))</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(house_candidates, <span class="fu">aes</span>(<span class="at">x =</span> value, <span class="at">fill =</span> variable,<span class="at">linetype=</span>variable)) <span class="sc">+</span> <span class="fu">geom_density</span>(<span class="at">alpha=</span>.<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">scale_fill_manual</span>(<span class="st">""</span>,<span class="at">values =</span><span class="fu">c</span>(<span class="st">"blue"</span>,<span class="st">"red"</span>)) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="st">"Candidate Aldrich-McKelvey Ideological Placement (Liberal-Conservative)"</span>,<span class="at">limits=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>,<span class="dv">1</span>),<span class="at">breaks=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">1</span>),<span class="at">labels=</span><span class="fu">c</span>(<span class="st">"-1"</span>,<span class="st">"0"</span>,<span class="st">"1"</span>)) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="st">"Density"</span>,<span class="at">expand=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">0</span>)) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"bottom"</span>, <span class="at">legend.box.just =</span> <span class="st">"left"</span>, <span class="at">legend.key.size =</span> <span class="fu">unit</span>(<span class="dv">1</span>,<span class="st">"line"</span>), <span class="at">legend.key =</span> <span class="fu">element_rect</span>(<span class="at">size =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">'white'</span>), <span class="at">legend.text.align =</span> <span class="dv">0</span>, <span class="at">legend.box =</span> <span class="st">"horizontal"</span>) <span class="sc">+</span> <span class="fu">scale_linetype_manual</span>(<span class="st">""</span>,<span class="at">values=</span><span class="fu">c</span>(<span class="st">"solid"</span>,<span class="st">"dashed"</span>)) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>year)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/r-5.png" class="img-fluid" width="672"></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># What did we just do?</span></span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="co"># We can also assess the validity of our ideal points by looking at the box plot distributions</span></span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(rescaled_overtime_idealpts_2008_2016, <span class="fu">aes</span>(<span class="at">x=</span>selfplace, <span class="at">y=</span>idealpts_linear_map_overtime, <span class="at">group=</span>selfplace)) <span class="sc">+</span> <span class="fu">geom_boxplot</span>(<span class="at">colour =</span> <span class="st">"black"</span>,<span class="at">outlier.shape =</span> <span class="cn">NA</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="st">"Liberal-Conservative Aldrich-McKelvey Ideal Point Estimates"</span>,<span class="at">limits=</span><span class="fu">c</span>(<span class="sc">-</span><span class="fl">2.5</span>,<span class="fl">2.5</span>),<span class="at">breaks=</span><span class="fu">seq</span>(<span class="sc">-</span><span class="dv">2</span>,<span class="dv">2</span>,<span class="dv">1</span>)) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="st">"Liberal-Conservative Raw Ideological Self-Placement"</span>,<span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">1</span>,<span class="dv">7</span>,<span class="dv">1</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">guide=</span>F) <span class="sc">+</span> <span class="fu">stat_summary</span>(<span class="at">fun.y =</span> mean, <span class="at">geom=</span><span class="st">"point"</span>,<span class="at">colour=</span><span class="st">"black"</span>, <span class="at">size=</span><span class="fl">2.00</span>, <span class="at">shape=</span> <span class="dv">17</span>) <span class="sc">+</span> <span class="fu">scale_shape_discrete</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/r-6.png" class="img-fluid" width="672"></p>
+<p>We can also plot descriptives, such as line graphs articulating trends in time. Let’s load some data presidential approval from the great people at the <a href="https://www.ropercenter.com">Roper Center</a> and also make a histogram for initial evaluation of our approval data.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>approval <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"/Users/caalgara/Desktop/carlos_school/PhD_UC Davis/Research/Data/American Politics/Presidential_Approval/presidents_survey_marginals_1969_2017.csv"</span>)</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">as_tibble</span>(approval)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # A tibble: 4,075 × 12
+##        X Organization    Polling.Start Polling.End Approve Disapprove No.Opinion
+##    &lt;int&gt; &lt;chr&gt;           &lt;chr&gt;         &lt;chr&gt;         &lt;int&gt;      &lt;int&gt; &lt;chr&gt;     
+##  1     1 Quinnipiac Uni… 2017-01-20    2017-01-25       36         44 19        
+##  2     2 TIPP / IBD      2017-01-27    2017-02-02       42         48 9         
+##  3     3 CNN             2017-01-31    2017-02-02       44         53 3         
+##  4     4 CBS News        2017-02-01    2017-02-02       40         48 12        
+##  5     5 Quinnipiac Uni… 2017-02-02    2017-02-06       42         51 7         
+##  6     6 Pew             2017-02-07    2017-02-12       39         56 6         
+##  7     7 Fox             2017-02-11    2017-02-13       48         47 6         
+##  8     8 Kaiser Family … 2017-02-13    2017-02-19       41         52 7         
+##  9     9 McClatchy / Ma… 2017-02-15    2017-02-19       41         49 9         
+## 10    10 Quinnipiac Uni… 2017-02-16    2017-02-21       38         55 7         
+## # ℹ 4,065 more rows
+## # ℹ 5 more variables: Sample.Size &lt;int&gt;, president &lt;chr&gt;, year &lt;int&gt;,
+## #   approval_measure &lt;dbl&gt;, series &lt;chr&gt;</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(approval, <span class="fu">aes</span>(<span class="at">x =</span> approval_measure)) <span class="sc">+</span> <span class="fu">geom_histogram</span>(<span class="at">alpha=</span>.<span class="dv">2</span>,<span class="at">fill=</span><span class="st">"black"</span>,<span class="at">color=</span><span class="st">"black"</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="st">"Presidential Approval Polling"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Distribution of Presidential Approval Polling Data, 1969-2017"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-1-1.png" class="img-fluid" width="672"></p>
+<p>Let’s make a simple figure of presidential approval over time. Note, since we have data that is daily given the polling end date, we have to convert the date variable to something <span class="math inline">\(\texttt{ggplot}\)</span> can use.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>approval<span class="sc">$</span>Polling.End <span class="ot">&lt;-</span> <span class="fu">as.Date</span>(approval<span class="sc">$</span>Polling.End)</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(approval,<span class="fu">aes</span>(<span class="at">x=</span>Polling.End,<span class="at">y=</span>approval_measure)) <span class="sc">+</span> <span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-2-1.png" class="img-fluid" width="672"></p>
+<p>This is a really noisy plot, given the number of polls we have (<span class="math inline">\(N\)</span> = 4,075). Perhaps we are interested in a single president. <span class="math inline">\(\texttt{ggplot}\)</span> provides for flexibility in subsetting data for our purposes. Consider the following simple line graph looking at the history of presidential approval during the presidency of George W. Bush.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">subset</span>(approval,approval<span class="sc">$</span>president <span class="sc">==</span> <span class="st">"Bush"</span>),<span class="fu">aes</span>(<span class="at">x=</span>Polling.End,<span class="at">y=</span>approval_measure)) <span class="sc">+</span> <span class="fu">geom_line</span>() <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Presidential Approval during the George W. Bush Administration, 2001-2009"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-3-1.png" class="img-fluid" width="672"></p>
+<p>Still a little noisy. What we could do is plot this using a series of boxplots by year to see how well George Bush’s approval rating held up over the years.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>approval<span class="sc">$</span>year_factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(approval<span class="sc">$</span>year,<span class="at">levels=</span><span class="fu">seq</span>(<span class="dv">1969</span>,<span class="dv">2017</span>,<span class="dv">1</span>))</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">subset</span>(approval,approval<span class="sc">$</span>president <span class="sc">==</span> <span class="st">"Bush"</span>),<span class="fu">aes</span>(<span class="at">x=</span>year_factor,<span class="at">y=</span>approval_measure)) <span class="sc">+</span> <span class="fu">geom_boxplot</span>() <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Presidential Approval during the George W. Bush Administration, 2001-2009"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-4-1.png" class="img-fluid" width="672"></p>
+<p>Why don’t we take the mean for each year and fix our line graph? Let’s add labels too to make the plot pretty and distinguish between Presidents.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>mean_approval <span class="ot">&lt;-</span> <span class="fu">ddply</span>(approval, .(year), summarize,  <span class="at">approval_mean =</span><span class="fu">mean</span>(approval_measure, <span class="at">na.rm =</span> T))</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>mean_approval<span class="sc">$</span>president <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(mean_approval<span class="sc">$</span>year <span class="sc">%in%</span> <span class="dv">1969</span>, <span class="st">"Nixon"</span>,<span class="fu">ifelse</span>(mean_approval<span class="sc">$</span>year <span class="sc">%in%</span> <span class="dv">1974</span>, <span class="st">"Ford"</span>,<span class="fu">ifelse</span>(mean_approval<span class="sc">$</span>year <span class="sc">%in%</span> <span class="dv">1977</span>, <span class="st">"Carter"</span>,<span class="fu">ifelse</span>(mean_approval<span class="sc">$</span>year <span class="sc">%in%</span> <span class="dv">1981</span>, <span class="st">"Reagan"</span>,<span class="fu">ifelse</span>(mean_approval<span class="sc">$</span>year <span class="sc">%in%</span> <span class="dv">1989</span>, <span class="st">"Bush 43"</span>,<span class="fu">ifelse</span>(mean_approval<span class="sc">$</span>year <span class="sc">%in%</span> <span class="dv">1993</span>, <span class="st">"Clinton"</span>,<span class="fu">ifelse</span>(mean_approval<span class="sc">$</span>year <span class="sc">%in%</span> <span class="dv">2001</span>, <span class="st">"W. Bush"</span>,<span class="fu">ifelse</span>(mean_approval<span class="sc">$</span>year <span class="sc">%in%</span> <span class="dv">2009</span>, <span class="st">"Obama"</span>,<span class="fu">ifelse</span>(mean_approval<span class="sc">$</span>year <span class="sc">%in%</span> <span class="dv">2017</span>, <span class="st">"Trump"</span>,<span class="cn">NA</span>)))))))))</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel) <span class="co"># Package the allows us to use label repels</span></span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mean_approval,<span class="fu">aes</span>(<span class="at">x=</span>year,<span class="at">y=</span>approval_mean,<span class="at">label=</span>president)) <span class="sc">+</span> <span class="fu">geom_line</span>() <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">geom_label_repel</span>(<span class="at">arrow =</span> <span class="fu">arrow</span>(<span class="at">length =</span> <span class="fu">unit</span>(<span class="fl">0.02</span>, <span class="st">'npc'</span>)),<span class="at">segment.size =</span> <span class="fl">0.5</span>, <span class="at">box.padding =</span> <span class="fl">0.5</span>,<span class="at">point.padding =</span> <span class="dv">1</span>, <span class="at">size =</span> <span class="fl">3.5</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Presidential Approval from Nixon to Trump, 1969-2017"</span>) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="st">""</span>,<span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">1968</span>,<span class="dv">2016</span>,<span class="dv">4</span>)) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="st">"Yearly Presidential Approval Rating"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-5-1.png" class="img-fluid" width="672"></p>
+</section>
+<section id="plotting-bivariate-relationships" class="level2">
+<h2 class="anchored" data-anchor-id="plotting-bivariate-relationships"><em>Plotting Bivariate Relationships</em></h2>
+<p>While we implicitly plotted a bivariate relationship using the box-plot in the previous example, we can provide more explicit examples for studying bivariate relationships. Let’s use data on the 2016 U.S. House elections to look at the relationship between presidential voteshare and House election voteshare. Also, let’s fit a simple bivariate regression line to see in which districts Democratic candidates underperformed Clinton and which candidates over-performed Clinton. This will be articulated in the residual distance between the individual points and the point-estimate articulated in the regression line. In other words, the distance between the observed value <span class="math inline">\(Y\)</span> (in this case, the vote share won by the Democratic House candidate) and <span class="math inline">\(\hat{Y}\)</span> (in this case, the predicted vote share won by the Democratic House candidate articulated in the regression line).</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as_tibble</span>(house)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # A tibble: 25,367 × 15
+##     year  stcd state cd    inc        pwin     dv   dvp fr    po1   po2   redist
+##    &lt;int&gt; &lt;int&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt;      &lt;chr&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; 
+##  1  1900   101 AL    1     Democrati… Demo…  82.7  NA   ""    Amat… Noth… ""    
+##  2  1900   102 AL    2     Democrati… Demo…  98.3  83.3 ""    Only… Noth… ""    
+##  3  1900   103 AL    3     Democrati… Demo…  80.2  96.9 ""    Amat… Noth… ""    
+##  4  1900   104 AL    4     Democrati… Demo…  97.4  54.9 ""    Only… Noth… ""    
+##  5  1900   105 AL    5     Democrati… Demo…  67.0  77.9 ""    Amat… Noth… ""    
+##  6  1900   106 AL    6     Democrati… Demo…  65.7  69.8 ""    Amat… Noth… ""    
+##  7  1900   107 AL    7     GOP Incum… Demo…  51.8  44.6 ""    Qual… Noth… ""    
+##  8  1900   108 AL    8     Democrati… Demo…  59.7  84.8 ""    Amat… Noth… ""    
+##  9  1900   109 AL    9     Democrati… Demo… 100    83.0 ""    No c… Noth… ""    
+## 10  1900   401 AR    1     Democrati… Demo…  72.4  84.6 ""    Amat… Noth… ""    
+## # ℹ 25,357 more rows
+## # ℹ 3 more variables: dexp &lt;dbl&gt;, rexp &lt;dbl&gt;, dpres &lt;dbl&gt;</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">subset</span>(house,house<span class="sc">$</span>year <span class="sc">%in%</span> <span class="dv">2016</span>),<span class="fu">aes</span>(<span class="at">x=</span>dpres,<span class="at">y=</span>dv)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">shape=</span><span class="dv">1</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">'lm'</span>,<span class="at">SE=</span>T,<span class="at">color=</span><span class="st">"black"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="st">"District Two-Party Vote Share Won by the Democratic Presidential Candidate"</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="st">"District Two-Party Vote Share Won </span><span class="sc">\n</span><span class="st">by the Democratic House Candidate"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Scatterplot of Democratic House Vote-Share by </span><span class="sc">\n</span><span class="st">Democratic Presidential Vote-Share in 2016"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-7-1.png" class="img-fluid" width="672"></p>
+<p>Sometimes you want to add labels to the point scatters, so you can gain more information about outliers. Thus, let’s recreate the scatter plot with district labels and colors for partisan control before the election.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>house<span class="sc">$</span>dem_seat <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(house<span class="sc">$</span>inc <span class="sc">==</span> <span class="st">"Dem Incum v. Dem Challenger"</span>,<span class="dv">1</span>,<span class="fu">ifelse</span>(house<span class="sc">$</span>inc <span class="sc">==</span> <span class="st">"Democratic Incumbent"</span>,<span class="dv">1</span>,<span class="fu">ifelse</span>(house<span class="sc">$</span>inc <span class="sc">==</span> <span class="st">"Democratic Open Seat"</span>,<span class="dv">1</span>,<span class="fu">ifelse</span>(house<span class="sc">$</span>inc <span class="sc">==</span> <span class="st">"Two Democrats, open seat"</span>,<span class="dv">1</span>,<span class="dv">0</span>))))</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>house<span class="sc">$</span>dem_seat <span class="ot">&lt;-</span> <span class="fu">factor</span>(house<span class="sc">$</span>dem_seat,<span class="at">levels=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">1</span>),<span class="at">labels=</span><span class="fu">c</span>(<span class="st">"GOP Seat"</span>,<span class="st">"Democratic Seat"</span>))</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>house<span class="sc">$</span>district <span class="ot">&lt;-</span> <span class="fu">paste</span>(house<span class="sc">$</span>state,house<span class="sc">$</span>cd,<span class="at">sep=</span><span class="st">""</span>)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">subset</span>(house,house<span class="sc">$</span>year <span class="sc">%in%</span> <span class="dv">2016</span>),<span class="fu">aes</span>(<span class="at">x=</span>dpres,<span class="at">y=</span>dv,<span class="at">color=</span>dem_seat,<span class="at">label=</span>district)) <span class="sc">+</span> <span class="fu">geom_text</span>(<span class="at">size=</span><span class="dv">2</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">'lm'</span>,<span class="at">SE=</span>T,<span class="at">color=</span><span class="st">"black"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">scale_color_manual</span>(<span class="st">"Seat Partisanship"</span>,<span class="at">values=</span><span class="fu">c</span>(<span class="st">"red"</span>,<span class="st">"blue"</span>)) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="st">"District Two-Party Vote Share Won by the Democratic Presidential Candidate"</span>,<span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">0</span>,<span class="dv">100</span>,<span class="dv">10</span>)) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="st">"District Two-Party Vote Share Won </span><span class="sc">\n</span><span class="st">by the Democratic House Candidate"</span>,<span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">0</span>,<span class="dv">100</span>,<span class="dv">10</span>)) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Scatterplot of Democratic House Vote-Share by </span><span class="sc">\n</span><span class="st">Democratic Presidential Vote-Share"</span>)  <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">50</span>, <span class="at">colour =</span> <span class="fu">gray</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>), <span class="at">lty =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-8-1.png" class="img-fluid" width="672"></p>
+<p>What if I was interested in looking at multiple election cycles of interest? Looks look at the pivotal elections of 1974, 1994, 2006, and 2010. Let’s take a look!</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">subset</span>(house,house<span class="sc">$</span>year <span class="sc">%in%</span> <span class="fu">c</span>(<span class="dv">1974</span>, <span class="dv">1994</span>,<span class="dv">2006</span>,<span class="dv">2010</span>)),<span class="fu">aes</span>(<span class="at">x=</span>dpres,<span class="at">y=</span>dv,<span class="at">color=</span>dem_seat,<span class="at">label=</span>district)) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">shape=</span><span class="dv">1</span>) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">'lm'</span>,<span class="at">SE=</span>T,<span class="at">color=</span><span class="st">"black"</span>) <span class="sc">+</span> <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">scale_color_manual</span>(<span class="st">"Seat Partisanship"</span>,<span class="at">values=</span><span class="fu">c</span>(<span class="st">"red"</span>,<span class="st">"blue"</span>)) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="st">"District Two-Party Vote Share Won by the Democratic Presidential Candidate"</span>,<span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">0</span>,<span class="dv">100</span>,<span class="dv">10</span>)) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="st">"District Two-Party Vote Share Won </span><span class="sc">\n</span><span class="st">by the Democratic House Candidate"</span>,<span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">0</span>,<span class="dv">100</span>,<span class="dv">25</span>)) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Scatterplot of Democratic House Vote-Share by </span><span class="sc">\n</span><span class="st">Democratic Presidential Vote-Share"</span>)  <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">50</span>, <span class="at">colour =</span> <span class="fu">gray</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>), <span class="at">lty =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"bottom"</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>year,<span class="at">ncol=</span><span class="dv">2</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">panel.grid.major =</span> <span class="fu">element_blank</span>(), <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>(), <span class="at">panel.background =</span> <span class="fu">element_blank</span>()) <span class="co"># The last part of the code takes out all gridlines.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-9-1.png" class="img-fluid" width="672"></p>
+<p>In the next section, we will explore how to articulate the results of a simple analysis of variance. For this, we will evaluate the nature of differential item functioning (DIF) in citizen perceptions of political candidates and parties. The problem of DIF can be illustrated in the following example in which the ideological placement of the Democratic party might vary by the ideological perception of a survey respondent. For example, a conserative respondent may place the Democrats on the far-left of the scale (at a 1 on the standard liberal-conservative 7 point scale) while a liberal respondent may place the Democrats more towards the center of the scale (at a 3 or so on the standard liberal-conservative scale). While methods, such as Aldrich-McKelvey scaling, corrects for this measurement error and estimates ``true’’ ideological positions of political stimului (see <a href="https://onlinelibrary.wiley.com/doi/abs/10.1111/ajps.12151">Hare et al.&nbsp;2016</a> for further details on this estimation), it is important to empirically atriculate the problem.</p>
+<p>For this, we turn to the 2016 <a href="https://cces.gov.harvard.edu">Cooperative Congressional Election Study</a> to see if DIF manifests itself in the mass public.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>cces <span class="ot">&lt;-</span> <span class="fu">read.dta13</span>(<span class="st">"/Users/caalgara/Dropbox/CCES2016_UCD_original/common/CCES2016.dta"</span>,<span class="at">convert.factors =</span> F)</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>cces <span class="ot">&lt;-</span> <span class="fu">subset</span>(cces,<span class="at">select=</span><span class="fu">c</span>(<span class="st">"CC16_340a"</span>,<span class="st">"CC16_340d"</span>,<span class="st">"CC16_340e"</span>))</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(cces) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"self_placement"</span>,<span class="st">"hrc_placement"</span>,<span class="st">"dt_placement"</span>)</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="fu">as_tibble</span>(cces)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # A tibble: 64,600 × 3
+##    self_placement hrc_placement dt_placement
+##             &lt;int&gt;         &lt;int&gt;        &lt;int&gt;
+##  1              3             1            7
+##  2              4             1            5
+##  3              7             7            1
+##  4              5             7            4
+##  5              3             2            6
+##  6              8             8            8
+##  7              7             2            6
+##  8              4             4            1
+##  9              6             1            5
+## 10              5             1            6
+## # ℹ 64,590 more rows</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>cces[cces <span class="sc">==</span> <span class="dv">8</span>] <span class="ot">&lt;-</span> <span class="cn">NA</span> <span class="co"># Recode 8, the missing code, to missing</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a>cces <span class="ot">&lt;-</span> <span class="fu">na.omit</span>(cces)</span>
+<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>sample_means <span class="ot">&lt;-</span> <span class="fu">ddply</span>(cces, .(self_placement), summarize, <span class="at">hrc_sd =</span> <span class="fu">sd</span>(hrc_placement,<span class="at">na.rm=</span>T), <span class="at">dt_sd =</span> <span class="fu">sd</span>(dt_placement,<span class="at">na.rm=</span>T),<span class="at">hrc_placement =</span> <span class="fu">mean</span>(hrc_placement, <span class="at">na.rm =</span> T), <span class="at">dt_placement =</span> <span class="fu">mean</span>(dt_placement, <span class="at">na.rm =</span> T))</span>
+<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>z_critical_value <span class="ot">&lt;-</span> <span class="fu">qnorm</span>(<span class="fl">0.975</span>)</span>
+<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>x <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">table</span>(cces<span class="sc">$</span>self_placement)) <span class="co"># Retrieve Ns</span></span>
+<span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-10"><a href="#cb31-10" aria-hidden="true" tabindex="-1"></a>sample_means<span class="sc">$</span>self_placement_n <span class="ot">&lt;-</span> x[,<span class="dv">2</span>]</span>
+<span id="cb31-11"><a href="#cb31-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-12"><a href="#cb31-12" aria-hidden="true" tabindex="-1"></a>sample_means<span class="sc">$</span>margin_of_error_hrc <span class="ot">&lt;-</span> z_critical_value <span class="sc">*</span> (sample_means<span class="sc">$</span>hrc_sd <span class="sc">/</span> <span class="fu">sqrt</span>(sample_means<span class="sc">$</span>self_placement_n)) <span class="co"># Get margin of error for HRC</span></span>
+<span id="cb31-13"><a href="#cb31-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-14"><a href="#cb31-14" aria-hidden="true" tabindex="-1"></a>sample_means<span class="sc">$</span>margin_of_error_dt <span class="ot">&lt;-</span> z_critical_value <span class="sc">*</span> (sample_means<span class="sc">$</span>dt_sd <span class="sc">/</span> <span class="fu">sqrt</span>(sample_means<span class="sc">$</span>self_placement_n)) <span class="co"># Get margin of error for DT</span></span>
+<span id="cb31-15"><a href="#cb31-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-16"><a href="#cb31-16" aria-hidden="true" tabindex="-1"></a>sample_means<span class="sc">$</span>hrc_lower_ci <span class="ot">&lt;-</span> sample_means<span class="sc">$</span>hrc_placement <span class="sc">-</span> sample_means<span class="sc">$</span>margin_of_error_hrc</span>
+<span id="cb31-17"><a href="#cb31-17" aria-hidden="true" tabindex="-1"></a>sample_means<span class="sc">$</span>hrc_upper_ci <span class="ot">&lt;-</span> sample_means<span class="sc">$</span>hrc_placement <span class="sc">+</span> sample_means<span class="sc">$</span>margin_of_error_hrc</span>
+<span id="cb31-18"><a href="#cb31-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-19"><a href="#cb31-19" aria-hidden="true" tabindex="-1"></a>sample_means<span class="sc">$</span>dt_lower_ci <span class="ot">&lt;-</span> sample_means<span class="sc">$</span>dt_placement <span class="sc">-</span> sample_means<span class="sc">$</span>margin_of_error_dt</span>
+<span id="cb31-20"><a href="#cb31-20" aria-hidden="true" tabindex="-1"></a>sample_means<span class="sc">$</span>dt_upper_ci <span class="ot">&lt;-</span> sample_means<span class="sc">$</span>dt_placement <span class="sc">+</span> sample_means<span class="sc">$</span>margin_of_error_dt</span>
+<span id="cb31-21"><a href="#cb31-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-22"><a href="#cb31-22" aria-hidden="true" tabindex="-1"></a><span class="co"># Let's rework our dataframe to get Trump and Clinton on the same plot</span></span>
+<span id="cb31-23"><a href="#cb31-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb31-24"><a href="#cb31-24" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(sample_means)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>##  [1] "self_placement"      "hrc_sd"              "dt_sd"              
+##  [4] "hrc_placement"       "dt_placement"        "self_placement_n"   
+##  [7] "margin_of_error_hrc" "margin_of_error_dt"  "hrc_lower_ci"       
+## [10] "hrc_upper_ci"        "dt_lower_ci"         "dt_upper_ci"</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>hrc <span class="ot">&lt;-</span> sample_means[,<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">4</span>,<span class="dv">9</span>,<span class="dv">10</span>)]</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>dt <span class="ot">&lt;-</span> sample_means[,<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">5</span>,<span class="dv">11</span>,<span class="dv">12</span>)]</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(hrc) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"self_placement"</span>,<span class="st">"mean"</span>,<span class="st">"lower"</span>,<span class="st">"upper"</span>)</span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(dt) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"self_placement"</span>,<span class="st">"mean"</span>,<span class="st">"lower"</span>,<span class="st">"upper"</span>)</span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>hrc<span class="sc">$</span>candidate <span class="ot">&lt;-</span> <span class="st">"Hillary Clinton"</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>dt<span class="sc">$</span>candidate <span class="ot">&lt;-</span> <span class="st">"Donald Trump"</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>sample_means <span class="ot">&lt;-</span> <span class="fu">rbind</span>(hrc,dt)</span>
+<span id="cb33-11"><a href="#cb33-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-12"><a href="#cb33-12" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(sample_means,<span class="fu">aes</span>(<span class="at">x=</span>self_placement,<span class="at">y=</span>mean,<span class="at">ymin=</span>lower,<span class="at">ymax=</span>upper,<span class="at">color=</span>candidate)) <span class="sc">+</span> <span class="fu">geom_pointrange</span>() <span class="sc">+</span> <span class="fu">scale_color_manual</span>(<span class="st">"2016 Presidential Candidate"</span>,<span class="at">values=</span><span class="fu">c</span>(<span class="st">"red"</span>,<span class="st">"blue"</span>)) <span class="sc">+</span>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="st">"Respondent Liberal-Conservative Self-Placement"</span>,<span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">1</span>,<span class="dv">7</span>,<span class="dv">1</span>)) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="st">"Mean Ideological Placement of Hillary Clinton"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Evaluating Differential Item Function in Citizen Ideological Placement </span><span class="sc">\n</span><span class="st">of the 2016 Presidential Candidates"</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"bottom"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-10-1.png" class="img-fluid" width="672"></p>
+<p>It’s hard to see the confidence intervals! Let’s do the candidates on by one to see the DIF up-close.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">subset</span>(sample_means,sample_means<span class="sc">$</span>candidate <span class="sc">==</span> <span class="st">"Hillary Clinton"</span>),<span class="fu">aes</span>(<span class="at">x=</span>self_placement,<span class="at">y=</span>mean,<span class="at">ymin=</span>lower,<span class="at">ymax=</span>upper)) <span class="sc">+</span> <span class="fu">geom_pointrange</span>() <span class="sc">+</span>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="st">"Respondent Liberal-Conservative Self-Placement"</span>,<span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">1</span>,<span class="dv">7</span>,<span class="dv">1</span>)) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="st">"Mean Ideological Placement of Hillary Clinton"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Evaluating Differential Item Function in Citizen Ideological Placement </span><span class="sc">\n</span><span class="st">of Hillary Clinton, 2016 CCES"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-11-1.png" class="img-fluid" width="672"></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">subset</span>(sample_means,sample_means<span class="sc">$</span>candidate <span class="sc">==</span> <span class="st">"Donald Trump"</span>),<span class="fu">aes</span>(<span class="at">x=</span>self_placement,<span class="at">y=</span>mean,<span class="at">ymin=</span>lower,<span class="at">ymax=</span>upper)) <span class="sc">+</span> <span class="fu">geom_pointrange</span>() <span class="sc">+</span>  <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="st">"Respondent Liberal-Conservative Self-Placement"</span>,<span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">1</span>,<span class="dv">7</span>,<span class="dv">1</span>)) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="st">"Mean Ideological Placement of Donald Trump"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Evaluating Differential Item Function in Citizen Ideological Placement </span><span class="sc">\n</span><span class="st">of Donald Trump, 2016 CCES"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-11-2.png" class="img-fluid" width="672"></p>
+<p>Strong evidence for differential item functioning across respondent liberal-conservative self-placement! This would necessitate the need for method of correctinf for this distortion in left-right scale perceptions.</p>
+</section>
+<section id="plotting-model-quantities-of-interest" class="level2">
+<h2 class="anchored" data-anchor-id="plotting-model-quantities-of-interest"><em>Plotting Model Quantities of Interest</em></h2>
+<p>In this section, we turn to post-estimating model quantitites of interest. First, let’s explore estimating average marginal effects from a simple regression model. We return to our House dataset and specify a pooled vote-share model of House elections from 1900-2016.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as_tibble</span>(house_elexs)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # A tibble: 25,367 × 8
+##     year district    dv dpres dem_seat dem_incumbency dem_qual_advantage_tri
+##    &lt;int&gt; &lt;chr&gt;    &lt;dbl&gt; &lt;dbl&gt;    &lt;dbl&gt;          &lt;dbl&gt;                  &lt;dbl&gt;
+##  1  1900 AL1       82.7  70.1        1              1                      1
+##  2  1900 AL2       98.3  65.7       NA              0                     NA
+##  3  1900 AL3       80.2  70.8        1              1                      1
+##  4  1900 AL4       97.4  63.4       NA              0                     NA
+##  5  1900 AL5       67.0  59.7       NA              0                     NA
+##  6  1900 AL6       65.7  59.9        1              1                      1
+##  7  1900 AL7       51.8  45.9        0             -1                      0
+##  8  1900 AL8       59.7  55.2        1              1                      1
+##  9  1900 AL9       NA    62.5        1              1                     NA
+## 10  1900 AR1       72.4  67.2        1              1                      1
+## # ℹ 25,357 more rows
+## # ℹ 1 more variable: dvp &lt;dbl&gt;</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(margins) <span class="co"># Load Thomas Leeper's Margins Package</span></span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model <span class="ot">&lt;-</span> <span class="fu">glm</span>(dv <span class="sc">~</span> dem_incumbency <span class="sc">+</span> dpres <span class="sc">+</span> dem_qual_advantage_tri <span class="sc">+</span> dem_seat <span class="sc">+</span> dvp, <span class="at">data=</span>house_elexs)) <span class="co"># Estimate our pooled model</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## 
+## Call:
+## glm(formula = dv ~ dem_incumbency + dpres + dem_qual_advantage_tri + 
+##     dem_seat + dvp, data = house_elexs)
+## 
+## Deviance Residuals: 
+##     Min       1Q   Median       3Q      Max  
+## -37.895   -5.219   -0.033    5.093   37.075  
+## 
+## Coefficients:
+##                        Estimate Std. Error t value Pr(&gt;|t|)    
+## (Intercept)            23.86608    0.34826  68.529   &lt;2e-16 ***
+## dem_incumbency          3.58836    0.25083  14.306   &lt;2e-16 ***
+## dpres                   0.25333    0.00514  49.283   &lt;2e-16 ***
+## dem_qual_advantage_tri  4.87439    0.14175  34.386   &lt;2e-16 ***
+## dem_seat               -1.02107    0.51743  -1.973   0.0485 *  
+## dvp                     0.30679    0.00474  64.722   &lt;2e-16 ***
+## ---
+## Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
+## 
+## (Dispersion parameter for gaussian family taken to be 64.17284)
+## 
+##     Null deviance: 5033015  on 17251  degrees of freedom
+## Residual deviance: 1106725  on 17246  degrees of freedom
+##   (8115 observations deleted due to missingness)
+## AIC: 120763
+## 
+## Number of Fisher Scoring iterations: 2</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb40"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb40-1"><a href="#cb40-1" aria-hidden="true" tabindex="-1"></a>mes <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">summary</span>(<span class="fu">margins</span>(model, <span class="at">change=</span><span class="st">"dydx"</span>, <span class="at">vcov.=</span><span class="fu">vcovHC</span>(model, <span class="st">"HC3"</span>))))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Leeper’s <a href="https://github.com/leeper/margins">“margins”</a> command allows us to look at the average marginal effect of our covariates, in this case incumbency (<span class="math inline">\(\texttt{dem_incumbency}\)</span>), district partisanship (<span class="math inline">\(\texttt{dpres}\)</span>), candidate quality ((<span class="math inline">\(\texttt{dem_qual_advantage_tri}\)</span>)), seat partisanship (<span class="math inline">\(\texttt{dem_seat}\)</span>), and previous district election vote share (<span class="math inline">\(\texttt{dem_seat}\)</span>). Let’s use <span class="math inline">\(\texttt{ggplot}\)</span> to create a nice coefficient plot articulating average marginal effects of our key variables.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mes)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>##                   factor        AME          SE         z             p
+## 1         dem_incumbency  3.5883609 0.250843172 14.305197  2.030632e-46
+## 2 dem_qual_advantage_tri  4.8743943 0.141756967 34.385571 4.143372e-259
+## 3               dem_seat -1.0210655 0.517397022 -1.973466  4.844247e-02
+## 4                  dpres  0.2533264 0.005140253 49.282871  0.000000e+00
+## 5                    dvp  0.3067922 0.004740174 64.721719  0.000000e+00
+##        lower        upper
+## 1  3.0967173  4.080004475
+## 2  4.5965557  5.152232844
+## 3 -2.0351451 -0.006986002
+## 4  0.2432517  0.263401143
+## 5  0.2975017  0.316082809</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb43"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb43-1"><a href="#cb43-1" aria-hidden="true" tabindex="-1"></a>mes<span class="sc">$</span>factor <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(mes<span class="sc">$</span>factor <span class="sc">==</span> <span class="st">"dem_incumbency"</span>,<span class="st">"Incumbency"</span>,<span class="fu">ifelse</span>(mes<span class="sc">$</span>factor <span class="sc">==</span> <span class="st">"dem_qual_advantage_tri"</span>,<span class="st">"Candidate Quality"</span>,<span class="fu">ifelse</span>(mes<span class="sc">$</span>factor <span class="sc">==</span> <span class="st">"dem_seat"</span>,<span class="st">"Seat Partisanship"</span>,<span class="fu">ifelse</span>(mes<span class="sc">$</span>factor <span class="sc">==</span> <span class="st">"dpres"</span>,<span class="st">"District Partisanship"</span>,<span class="fu">ifelse</span>(mes<span class="sc">$</span>factor <span class="sc">==</span> <span class="st">"dvp"</span>,<span class="st">"Previous District Dem Vote-Share"</span>,<span class="cn">NA</span>)))))</span>
+<span id="cb43-2"><a href="#cb43-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-3"><a href="#cb43-3" aria-hidden="true" tabindex="-1"></a>mes<span class="sc">$</span>factor <span class="ot">&lt;-</span> <span class="fu">factor</span>(mes<span class="sc">$</span>factor)</span>
+<span id="cb43-4"><a href="#cb43-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb43-5"><a href="#cb43-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(mes,<span class="fu">aes</span>(<span class="at">x=</span>factor,<span class="at">y=</span>AME,<span class="at">ymin=</span>lower,<span class="at">ymax=</span>upper,<span class="at">group=</span>factor,<span class="at">shape=</span>factor)) <span class="sc">+</span> <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">geom_errorbar</span>(<span class="at">width=</span><span class="fl">0.2</span>,<span class="at">size=</span><span class="dv">1</span>) <span class="sc">+</span> <span class="fu">geom_point</span>(<span class="at">size=</span><span class="dv">3</span>, <span class="at">fill=</span><span class="st">"white"</span>,<span class="at">position=</span> <span class="fu">position_dodge</span>(<span class="at">width=</span><span class="fl">1.0</span>)) <span class="sc">+</span> <span class="fu">scale_x_discrete</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">scale_shape_manual</span>(<span class="st">""</span>,<span class="at">values=</span><span class="fu">c</span>(<span class="dv">21</span>,<span class="dv">21</span>,<span class="dv">21</span>,<span class="dv">21</span>,<span class="dv">21</span>)) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"none"</span>) <span class="sc">+</span> <span class="fu">coord_flip</span>() <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="fu">gray</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>), <span class="at">lty =</span> <span class="dv">2</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="st">"Average Marginal Effect"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Average Marginal Effect of Model Covarates on House Election Vote Shares"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-14-1.png" class="img-fluid" width="672"></p>
+<p>Of course, election dynamics have changed over time and it may be inapproriate to specify a pooled model. Some work argues that the effect of incumbency and state partisanship, in particular, on House election outcomes have varied as elections move from candidate-centered to partisan-centered contexts. Let’s estimate our model yearly to explore these two specific dynamics, incumbency and state partisanship, and how they vary over time.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a>mes_yearly <span class="ot">&lt;-</span> <span class="fu">list</span>()</span>
+<span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span>(i <span class="cf">in</span> <span class="fu">seq</span>(<span class="dv">1900</span>,<span class="dv">2016</span>,<span class="dv">2</span>)){</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> <span class="fu">subset</span>(house,house<span class="sc">$</span>year <span class="sc">==</span> i)</span>
+<span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">glm</span>(dv <span class="sc">~</span> dem_incumbency <span class="sc">+</span> dpres <span class="sc">+</span> dem_qual_advantage_tri <span class="sc">+</span> dem_seat <span class="sc">+</span> dvp, <span class="at">data=</span>x) <span class="co"># Estimate our yearly model</span></span>
+<span id="cb44-5"><a href="#cb44-5" aria-hidden="true" tabindex="-1"></a>mes <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">summary</span>(<span class="fu">margins</span>(model, <span class="at">change=</span><span class="st">"dydx"</span>, <span class="at">vcov.=</span><span class="fu">vcovHC</span>(x, <span class="st">"HC3"</span>))))</span>
+<span id="cb44-6"><a href="#cb44-6" aria-hidden="true" tabindex="-1"></a>mes<span class="sc">$</span>election_year <span class="ot">&lt;-</span> i</span>
+<span id="cb44-7"><a href="#cb44-7" aria-hidden="true" tabindex="-1"></a>mes_yearly[[i]] <span class="ot">&lt;-</span> mes</span>
+<span id="cb44-8"><a href="#cb44-8" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb44-9"><a href="#cb44-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-10"><a href="#cb44-10" aria-hidden="true" tabindex="-1"></a>mes_yearly <span class="ot">&lt;-</span> <span class="fu">ldply</span>(mes_yearly,data.frame) <span class="co"># Unpack the list</span></span>
+<span id="cb44-11"><a href="#cb44-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb44-12"><a href="#cb44-12" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(mes_yearly)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>##                   factor          AME         SE            z            p
+## 1         dem_incumbency  1.501725236 1.26763582  1.184666146 2.361495e-01
+## 2 dem_qual_advantage_tri  2.297765264 0.85224960  2.696117725 7.015287e-03
+## 3               dem_seat -2.367765474 2.80955169 -0.842755620 3.993651e-01
+## 4                  dpres  0.450783378 0.04800085  9.391154388 5.934621e-21
+## 5                    dvp  0.456198360 0.04821108  9.462520724 3.006075e-21
+## 6         dem_incumbency -0.005740137 2.36512318 -0.002426993 9.980635e-01
+##        lower     upper election_year
+## 1 -0.9827953 3.9862458          1900
+## 2  0.6273867 3.9681438          1900
+## 3 -7.8743856 3.1388546          1900
+## 4  0.3567034 0.5448633          1900
+## 5  0.3617064 0.5506903          1900
+## 6 -4.6412964 4.6298161          1902</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb46"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb46-1"><a href="#cb46-1" aria-hidden="true" tabindex="-1"></a>mes_yearly<span class="sc">$</span>factor <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(mes_yearly<span class="sc">$</span>factor <span class="sc">==</span> <span class="st">"dem_incumbency"</span>, <span class="st">"Incumbency Advantage"</span>,<span class="fu">ifelse</span>(mes_yearly<span class="sc">$</span>factor <span class="sc">==</span> <span class="st">"dpres"</span>, <span class="st">"District Partisanship"</span>,mes_yearly<span class="sc">$</span>factor))</span>
+<span id="cb46-2"><a href="#cb46-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb46-3"><a href="#cb46-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">subset</span>(mes_yearly,mes_yearly<span class="sc">$</span>factor <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"Incumbency Advantage"</span>)),<span class="fu">aes</span>(<span class="at">x=</span>election_year,<span class="at">y=</span>AME,<span class="at">ymin=</span>lower,<span class="at">ymax=</span>upper)) <span class="sc">+</span> <span class="fu">geom_pointrange</span>() <span class="sc">+</span> <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Effect of Incumbency on House Election Outcomes from 1900-2016"</span>) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="st">""</span>,<span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">1900</span>,<span class="dv">2016</span>,<span class="dv">10</span>)) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">"loess"</span>) <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="fu">gray</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>), <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-15-1.png" class="img-fluid" width="672"></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb47"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb47-1"><a href="#cb47-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="fu">subset</span>(mes_yearly,mes_yearly<span class="sc">$</span>factor <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"District Partisanship"</span>)),<span class="fu">aes</span>(<span class="at">x=</span>election_year,<span class="at">y=</span>AME,<span class="at">ymin=</span>lower,<span class="at">ymax=</span>upper)) <span class="sc">+</span> <span class="fu">geom_pointrange</span>() <span class="sc">+</span> <span class="fu">theme_minimal</span>() <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Effect of District Partisanship on House Election Outcomes from 1900-2016"</span>) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="st">""</span>,<span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">1900</span>,<span class="dv">2016</span>,<span class="dv">10</span>)) <span class="sc">+</span> <span class="fu">geom_smooth</span>(<span class="at">method=</span><span class="st">"loess"</span>) <span class="sc">+</span> <span class="fu">geom_hline</span>(<span class="at">yintercept =</span> <span class="dv">0</span>, <span class="at">colour =</span> <span class="fu">gray</span>(<span class="dv">1</span><span class="sc">/</span><span class="dv">2</span>), <span class="at">lty =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-15-2.png" class="img-fluid" width="672"></p>
+<p>Now let’s turn to logits! Let’s extract some predicted probabilities! For this example, we turn to investigating the relationship between income, education, and the probability of turning out to vote using data from the 2014 Cooperative Congressional Election Study.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as_tibble</span>(resources)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # A tibble: 56,200 × 6
+##    weight cdid  turnout contribute income education           
+##     &lt;dbl&gt; &lt;chr&gt;   &lt;dbl&gt;      &lt;dbl&gt;  &lt;dbl&gt; &lt;fct&gt;               
+##  1  1.61  4           0          0      1 High school graduate
+##  2  0.430 6          NA          0     NA High school graduate
+##  3  0.819 7           0          0      0 High school graduate
+##  4  0.281 3          NA         NA      1 No HS               
+##  5  1.34  31         NA          0      8 2-year              
+##  6  0.927 9          NA         NA      8 Some college        
+##  7  0.379 4           0          0      8 Post-grad           
+##  8  0.635 13         NA         NA      7 2-year              
+##  9  2.11  20         NA         NA     NA High school graduate
+## 10  0.308 8           1          1     10 Post-grad           
+## # ℹ 56,190 more rows</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb50"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb50-1"><a href="#cb50-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Turnout ~ Education</span></span>
+<span id="cb50-2"><a href="#cb50-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-3"><a href="#cb50-3" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">glm</span>(turnout <span class="sc">~</span> education, <span class="at">data=</span>resources, <span class="at">weights=</span>weight, <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>))</span>
+<span id="cb50-4"><a href="#cb50-4" aria-hidden="true" tabindex="-1"></a>predict <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">effect</span>(<span class="st">"education"</span>, <span class="at">se=</span><span class="cn">TRUE</span>, <span class="at">mod =</span> model, <span class="at">confidence.level =</span> <span class="fl">0.95</span>, <span class="at">xlevels=</span><span class="fu">list</span>(<span class="at">vcov. =</span> <span class="fu">cluster.vcov</span>(model, <span class="at">cluster=</span>resources<span class="sc">$</span>cdid))))</span>
+<span id="cb50-5"><a href="#cb50-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-6"><a href="#cb50-6" aria-hidden="true" tabindex="-1"></a>predict<span class="sc">$</span>education <span class="ot">&lt;-</span> <span class="fu">factor</span>(predict<span class="sc">$</span>education,<span class="at">levels=</span><span class="fu">c</span>(<span class="st">"No HS"</span>,<span class="st">"High school graduate"</span>,<span class="st">"Some college"</span>,<span class="st">"2-year"</span>,<span class="st">"4-year"</span>,<span class="st">"Post-grad"</span>))</span>
+<span id="cb50-7"><a href="#cb50-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb50-8"><a href="#cb50-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span> predict, <span class="at">mapping=</span><span class="fu">aes</span>(<span class="at">x=</span>education, <span class="at">y=</span>fit, <span class="at">fill=</span>education)) <span class="sc">+</span> <span class="fu">geom_bar</span>(<span class="at">stat=</span><span class="st">"identity"</span>) <span class="sc">+</span> <span class="fu">geom_errorbar</span>(<span class="at">data=</span>predict,<span class="fu">aes</span>(<span class="at">ymin=</span>lower,<span class="at">ymax=</span>upper),<span class="at">width=</span>.<span class="dv">25</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">panel.grid.major =</span> <span class="fu">element_blank</span>(), <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span> <span class="fu">scale_x_discrete</span>(<span class="st">"Voter Education Level"</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">limits=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="fl">1.0</span>), <span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">0</span>,<span class="fl">1.0</span>,<span class="fl">0.05</span>), <span class="st">"Probability of Turning Out to Vote"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Probability of Voter Turnout by Education Level in the 2014 Midterm Elections"</span>) <span class="sc">+</span> <span class="fu">coord_cartesian</span>(<span class="at">ylim=</span><span class="fu">c</span>(<span class="fl">0.70</span>,<span class="fl">1.0</span>)) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="at">guide=</span><span class="cn">FALSE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-17-1.png" class="img-fluid" width="672"></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb51"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb51-1"><a href="#cb51-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Turnout ~ Income</span></span>
+<span id="cb51-2"><a href="#cb51-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-3"><a href="#cb51-3" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">glm</span>(turnout <span class="sc">~</span> income, <span class="at">data=</span>resources, <span class="at">weights=</span>weight, <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>))</span>
+<span id="cb51-4"><a href="#cb51-4" aria-hidden="true" tabindex="-1"></a>predict <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">effect</span>(<span class="st">"income"</span>, <span class="at">se=</span><span class="cn">TRUE</span>, <span class="at">mod =</span> model, <span class="at">confidence.level =</span> <span class="fl">0.95</span>, <span class="at">xlevels=</span><span class="fu">list</span>(<span class="at">income =</span> <span class="fu">seq</span>(<span class="dv">0</span>,<span class="dv">15</span>,<span class="dv">1</span>), (<span class="at">vcov. =</span> <span class="fu">cluster.vcov</span>(model, <span class="at">cluster=</span>resources<span class="sc">$</span>cdid)))))</span>
+<span id="cb51-5"><a href="#cb51-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb51-6"><a href="#cb51-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span> predict, <span class="at">mapping=</span><span class="fu">aes</span>(<span class="at">x=</span>income, <span class="at">y=</span>fit)) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">x =</span> income, <span class="at">y =</span> fit), <span class="at">size =</span> <span class="fl">0.50</span>) <span class="sc">+</span> <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin=</span>lower, <span class="at">ymax=</span>upper), <span class="at">alpha =</span> .<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">scale_colour_manual</span>(<span class="st">""</span>,<span class="at">values=</span><span class="st">"black"</span>) <span class="sc">+</span> <span class="fu">scale_fill_manual</span>(<span class="st">""</span>,<span class="at">values=</span><span class="st">"grey12"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">panel.grid.major =</span> <span class="fu">element_blank</span>(), <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="at">limits=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">15</span>), <span class="at">breaks=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">15</span>), <span class="at">labels=</span><span class="fu">c</span>(<span class="st">"Less than </span><span class="sc">\n</span><span class="st">$10,000"</span>, <span class="st">"Greater than </span><span class="sc">\n</span><span class="st">$500,000"</span>), <span class="st">"Voter Income"</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">limits=</span><span class="fu">c</span>(<span class="fl">0.7</span>,<span class="fl">1.0</span>), <span class="at">breaks=</span><span class="fu">seq</span>(<span class="fl">0.7</span>,<span class="fl">1.0</span>,<span class="fl">0.05</span>), <span class="st">"Probability of Turning Out to Vote"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Probability of Voter Turnout by Income Level in the 2014 Midterm Elections"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-17-2.png" class="img-fluid" width="672"></p>
+<p>What if we want to specify a logistic regression model positing that the effect of education on turning out to vote is conditioned by income? Let’s explore that in the following code.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb52"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a>resources<span class="sc">$</span>education <span class="ot">&lt;-</span> <span class="fu">factor</span>(resources<span class="sc">$</span>education,<span class="at">levels=</span><span class="fu">c</span>(<span class="st">"No HS"</span>,<span class="st">"High school graduate"</span>,<span class="st">"Some college"</span>,<span class="st">"2-year"</span>,<span class="st">"4-year"</span>,<span class="st">"Post-grad"</span>))</span>
+<span id="cb52-2"><a href="#cb52-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb52-3"><a href="#cb52-3" aria-hidden="true" tabindex="-1"></a>model <span class="ot">&lt;-</span> <span class="fu">glm</span>(turnout <span class="sc">~</span> education<span class="sc">*</span>income, <span class="at">data=</span>resources, <span class="at">weights=</span>weight, <span class="at">family =</span> <span class="fu">binomial</span>(<span class="at">link =</span> <span class="st">"logit"</span>))</span>
+<span id="cb52-4"><a href="#cb52-4" aria-hidden="true" tabindex="-1"></a>predict <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="fu">effect</span>(<span class="st">"education*income"</span>, <span class="at">se=</span><span class="cn">TRUE</span>, <span class="at">mod =</span> model, <span class="at">confidence.level =</span> <span class="fl">0.95</span>, <span class="at">xlevels=</span><span class="fu">list</span>(<span class="at">income=</span><span class="fu">unique</span>(resources<span class="sc">$</span>income),<span class="at">vcov. =</span> <span class="fu">cluster.vcov</span>(model, <span class="at">cluster=</span>resources<span class="sc">$</span>cdid))))</span>
+<span id="cb52-5"><a href="#cb52-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(predict)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>##              education income       fit          se     lower     upper
+## 1                No HS      1 0.6283484 0.011177917 0.6061895 0.6499804
+## 2 High school graduate      1 0.7500554 0.006151676 0.7378055 0.7619176
+## 3         Some college      1 0.7583516 0.007480371 0.7433891 0.7727085
+## 4               2-year      1 0.7905850 0.011210956 0.7677654 0.8117123
+## 5               4-year      1 0.8395945 0.008915404 0.8213420 0.8563085
+## 6            Post-grad      1 0.8769348 0.013904029 0.8469924 0.9016978</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>predict<span class="sc">$</span>education <span class="ot">&lt;-</span> <span class="fu">factor</span>(predict<span class="sc">$</span>education,<span class="at">levels=</span><span class="fu">c</span>(<span class="st">"No HS"</span>,<span class="st">"High school graduate"</span>,<span class="st">"Some college"</span>,<span class="st">"2-year"</span>,<span class="st">"4-year"</span>,<span class="st">"Post-grad"</span>))</span>
+<span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(predict, <span class="fu">aes</span>(<span class="at">x=</span>income, <span class="at">y=</span>fit, <span class="at">group=</span>education,<span class="at">fill=</span>education,<span class="at">linetype=</span>education)) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">x =</span> income, <span class="at">y =</span> fit), <span class="at">size =</span> <span class="fl">0.50</span>) <span class="sc">+</span> <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin=</span>lower, <span class="at">ymax=</span>upper), <span class="at">alpha =</span> .<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">panel.grid.major =</span> <span class="fu">element_blank</span>(), <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="at">limits=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">15</span>), <span class="at">breaks=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">15</span>), <span class="at">labels=</span><span class="fu">c</span>(<span class="st">"Less than </span><span class="sc">\n</span><span class="st">$10,000"</span>, <span class="st">"Greater than </span><span class="sc">\n</span><span class="st">$500,000"</span>), <span class="st">"Voter Income"</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">limits=</span><span class="fu">c</span>(<span class="fl">0.5</span>,<span class="fl">1.0</span>), <span class="at">breaks=</span><span class="fu">seq</span>(<span class="fl">0.5</span>,<span class="fl">1.0</span>,<span class="fl">0.05</span>), <span class="st">"Probability of Turning Out to Vote"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Probability of Voter Turnout by Income &amp; Education Level in the 2014 </span><span class="sc">\n</span><span class="st">Midterm Elections"</span>) <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">legend.position=</span><span class="st">"bottom"</span>, <span class="at">legend.box.just =</span> <span class="st">"left"</span>, <span class="at">legend.key.size =</span> <span class="fu">unit</span>(<span class="dv">1</span>,<span class="st">"line"</span>), <span class="at">legend.key =</span> <span class="fu">element_rect</span>(<span class="at">size =</span> <span class="dv">0</span>, <span class="at">color =</span> <span class="st">'white'</span>), <span class="at">legend.text.align =</span> <span class="dv">0</span>, <span class="at">legend.box =</span> <span class="st">"horizontal"</span>) <span class="sc">+</span> <span class="fu">scale_fill_discrete</span>(<span class="st">""</span>) <span class="sc">+</span> <span class="fu">scale_linetype_discrete</span>(<span class="st">""</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-18-1.png" class="img-fluid" width="672"></p>
+<p>Among those with no HS diploma, income has a pronounced positive effect on the probability of turning out to vote. For the other education categories, not so much, especially among those with a post-grad. We can also use the code to estimate predicted probabilities for models with categorical dependent variables. Let’s explore this by specifying a multinomial logistic regression evaluating the effect of social network poltiical disagreement on a citizen’s approval evaluation of President Barack Obama in 2016. For this analysis, we will use data from the 2016 UCD &amp; UGA modeul.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb55"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb55-1"><a href="#cb55-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(nnet)</span>
+<span id="cb55-2"><a href="#cb55-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model <span class="ot">&lt;-</span> <span class="fu">multinom</span>(pres_approve_clean_factor <span class="sc">~</span> dem_pid3 <span class="sc">+</span> hetero, <span class="at">data=</span>cces, <span class="at">weights=</span>weight, <span class="at">hess=</span>T))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # weights:  16 (9 variable)
+## initial  value 1815.946406 
+## iter  10 value 1210.995962
+## iter  20 value 1169.712829
+## iter  20 value 1169.712827
+## final  value 1169.712827 
+## converged
+
+## Call:
+## multinom(formula = pres_approve_clean_factor ~ dem_pid3 + hetero, 
+##     data = cces, weights = weight, hess = T)
+## 
+## Coefficients:
+##                     (Intercept)  dem_pid3    hetero
+## Somewhat disapprove  -0.3887573 0.9131467 0.6499331
+## Somewhat approve     -0.5009366 2.0588699 1.0057375
+## Strongly approve     -0.8641273 2.7485631 1.3663038
+## 
+## Std. Errors:
+##                     (Intercept)  dem_pid3    hetero
+## Somewhat disapprove   0.1142644 0.1367009 0.1573080
+## Somewhat approve      0.1289659 0.1573176 0.1694963
+## Strongly approve      0.1690699 0.1971818 0.1754176
+## 
+## Residual Deviance: 2339.426 
+## AIC: 2357.426</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a>predict <span class="ot">&lt;-</span> <span class="fu">effect</span>(<span class="st">"hetero"</span>, <span class="at">se=</span><span class="cn">TRUE</span>, <span class="at">mod =</span> model, <span class="at">confidence.level =</span> <span class="fl">0.95</span>, <span class="at">xlevels=</span><span class="fu">list</span>(<span class="at">hetero=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>,<span class="sc">-</span><span class="fl">0.6666667</span>,<span class="sc">-</span><span class="fl">0.5000000</span>,<span class="sc">-</span><span class="fl">0.3333333</span>,<span class="fl">0.0000000</span>,<span class="fl">0.3333333</span>,<span class="fl">0.5000000</span>,<span class="fl">0.6666667</span>,<span class="fl">1.0000000</span>)))</span>
+<span id="cb57-2"><a href="#cb57-2" aria-hidden="true" tabindex="-1"></a>predict <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(predict)</span>
+<span id="cb57-3"><a href="#cb57-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-4"><a href="#cb57-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Reshape Probabilities</span></span>
+<span id="cb57-5"><a href="#cb57-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-6"><a href="#cb57-6" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> predict[,<span class="dv">1</span><span class="sc">:</span><span class="dv">5</span>]</span>
+<span id="cb57-7"><a href="#cb57-7" aria-hidden="true" tabindex="-1"></a>lower <span class="ot">&lt;-</span> predict[,<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">18</span><span class="sc">:</span><span class="dv">21</span>)]</span>
+<span id="cb57-8"><a href="#cb57-8" aria-hidden="true" tabindex="-1"></a>upper <span class="ot">&lt;-</span> predict[,<span class="fu">c</span>(<span class="dv">1</span>,<span class="dv">22</span><span class="sc">:</span><span class="dv">25</span>)]</span>
+<span id="cb57-9"><a href="#cb57-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-10"><a href="#cb57-10" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(fit) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"hetero"</span>,<span class="st">"fit.Strongly Disapprove"</span>,<span class="st">"fit.Somewhat Disapprove"</span>,<span class="st">"fit.Somewhat Approve"</span>,<span class="st">"fit.Strongly Approve"</span>)</span>
+<span id="cb57-11"><a href="#cb57-11" aria-hidden="true" tabindex="-1"></a>fit <span class="ot">&lt;-</span> <span class="fu">reshape</span>(fit,<span class="at">idvar=</span><span class="st">"hetero"</span>,<span class="at">varying=</span><span class="fu">c</span>(<span class="st">"fit.Strongly Disapprove"</span>,<span class="st">"fit.Somewhat Disapprove"</span>,<span class="st">"fit.Somewhat Approve"</span>,<span class="st">"fit.Strongly Approve"</span>),<span class="at">se=</span><span class="st">"."</span>,<span class="at">timevar=</span><span class="st">"approval"</span>,<span class="at">times=</span><span class="fu">c</span>(<span class="st">"Strongly Disapprove"</span>,<span class="st">"Somewhat Disapprove"</span>,<span class="st">"Somewhat Approve"</span>,<span class="st">"Strongly Approve"</span>),<span class="at">direction=</span><span class="st">"long"</span>)</span>
+<span id="cb57-12"><a href="#cb57-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-13"><a href="#cb57-13" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(lower) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"hetero"</span>,<span class="st">"lower.Strongly Disapprove"</span>,<span class="st">"lower.Somewhat Disapprove"</span>,<span class="st">"lower.Somewhat Approve"</span>,<span class="st">"lower.Strongly Approve"</span>)</span>
+<span id="cb57-14"><a href="#cb57-14" aria-hidden="true" tabindex="-1"></a>lower <span class="ot">&lt;-</span> <span class="fu">reshape</span>(lower,<span class="at">idvar=</span><span class="st">"hetero"</span>,<span class="at">varying=</span><span class="fu">c</span>(<span class="st">"lower.Strongly Disapprove"</span>,<span class="st">"lower.Somewhat Disapprove"</span>,<span class="st">"lower.Somewhat Approve"</span>,<span class="st">"lower.Strongly Approve"</span>),<span class="at">se=</span><span class="st">"."</span>,<span class="at">timevar=</span><span class="st">"approval"</span>,<span class="at">times=</span><span class="fu">c</span>(<span class="st">"Strongly Disapprove"</span>,<span class="st">"Somewhat Disapprove"</span>,<span class="st">"Somewhat Approve"</span>,<span class="st">"Strongly Approve"</span>),<span class="at">direction=</span><span class="st">"long"</span>)</span>
+<span id="cb57-15"><a href="#cb57-15" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-16"><a href="#cb57-16" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(upper) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"hetero"</span>,<span class="st">"upper.Strongly Disapprove"</span>,<span class="st">"upper.Somewhat Disapprove"</span>,<span class="st">"upper.Somewhat Approve"</span>,<span class="st">"upper.Strongly Approve"</span>)</span>
+<span id="cb57-17"><a href="#cb57-17" aria-hidden="true" tabindex="-1"></a>upper <span class="ot">&lt;-</span> <span class="fu">reshape</span>(upper,<span class="at">idvar=</span><span class="st">"hetero"</span>,<span class="at">varying=</span><span class="fu">c</span>(<span class="st">"upper.Strongly Disapprove"</span>,<span class="st">"upper.Somewhat Disapprove"</span>,<span class="st">"upper.Somewhat Approve"</span>,<span class="st">"upper.Strongly Approve"</span>),<span class="at">se=</span><span class="st">"."</span>,<span class="at">timevar=</span><span class="st">"approval"</span>,<span class="at">times=</span><span class="fu">c</span>(<span class="st">"Strongly Disapprove"</span>,<span class="st">"Somewhat Disapprove"</span>,<span class="st">"Somewhat Approve"</span>,<span class="st">"Strongly Approve"</span>),<span class="at">direction=</span><span class="st">"long"</span>)</span>
+<span id="cb57-18"><a href="#cb57-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-19"><a href="#cb57-19" aria-hidden="true" tabindex="-1"></a>predict <span class="ot">&lt;-</span> <span class="fu">merge</span>(fit,upper,<span class="at">by=</span><span class="fu">c</span>(<span class="st">"hetero"</span>,<span class="st">"approval"</span>))</span>
+<span id="cb57-20"><a href="#cb57-20" aria-hidden="true" tabindex="-1"></a>predict <span class="ot">&lt;-</span> <span class="fu">merge</span>(predict,lower,<span class="at">by=</span><span class="fu">c</span>(<span class="st">"hetero"</span>,<span class="st">"approval"</span>))</span>
+<span id="cb57-21"><a href="#cb57-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-22"><a href="#cb57-22" aria-hidden="true" tabindex="-1"></a>predict<span class="sc">$</span>approval <span class="ot">&lt;-</span> <span class="fu">factor</span>(predict<span class="sc">$</span>approval,<span class="at">levels=</span><span class="fu">c</span>(<span class="st">"Strongly Disapprove"</span>,<span class="st">"Somewhat Disapprove"</span>,<span class="st">"Somewhat Approve"</span>,<span class="st">"Strongly Approve"</span>))</span>
+<span id="cb57-23"><a href="#cb57-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb57-24"><a href="#cb57-24" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span> predict, <span class="at">mapping=</span><span class="fu">aes</span>(<span class="at">x=</span>hetero, <span class="at">y=</span>fit)) <span class="sc">+</span> <span class="fu">geom_line</span>(<span class="fu">aes</span>(<span class="at">x =</span> hetero, <span class="at">y =</span> fit), <span class="at">size =</span> <span class="fl">0.50</span>) <span class="sc">+</span> <span class="fu">geom_ribbon</span>(<span class="fu">aes</span>(<span class="at">ymin=</span>lower, <span class="at">ymax=</span>upper), <span class="at">alpha =</span> .<span class="dv">2</span>) <span class="sc">+</span> <span class="fu">scale_colour_manual</span>(<span class="st">""</span>,<span class="at">values=</span><span class="st">"black"</span>) <span class="sc">+</span> <span class="fu">scale_fill_manual</span>(<span class="st">""</span>,<span class="at">values=</span><span class="st">"grey12"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>() <span class="sc">+</span> <span class="fu">theme</span>(<span class="at">panel.grid.major =</span> <span class="fu">element_blank</span>(), <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>()) <span class="sc">+</span> <span class="fu">scale_x_continuous</span>(<span class="at">limits=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>,<span class="dv">1</span>), <span class="at">breaks=</span><span class="fu">c</span>(<span class="sc">-</span><span class="dv">1</span>,<span class="dv">0</span>,<span class="dv">1</span>), <span class="at">labels=</span><span class="fu">c</span>(<span class="st">"GOP"</span>, <span class="st">"Neutral"</span>,<span class="st">"Dem"</span>), <span class="st">"Partisan Network Homogenity"</span>) <span class="sc">+</span> <span class="fu">scale_y_continuous</span>(<span class="at">limits=</span><span class="fu">c</span>(<span class="dv">0</span>,<span class="fl">0.70</span>), <span class="at">breaks=</span><span class="fu">seq</span>(<span class="dv">0</span>,<span class="fl">0.70</span>,<span class="fl">0.10</span>), <span class="st">"Predicted Probability of Presidential Approval"</span>) <span class="sc">+</span> <span class="fu">geom_rug</span>(<span class="at">data=</span>cces, <span class="fu">aes</span>(<span class="at">x=</span>hetero, <span class="at">y=</span><span class="dv">1</span>),<span class="at">color =</span> <span class="st">"gray30"</span>, <span class="at">alpha=</span>.<span class="dv">5</span>, <span class="at">size =</span> <span class="fl">0.25</span>, <span class="at">position=</span><span class="st">'jitter'</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Probability of Approving of President Obama by Partisan Network Homogenity"</span>) <span class="sc">+</span> <span class="fu">facet_wrap</span>(<span class="sc">~</span>approval, <span class="at">ncol =</span> <span class="dv">2</span>, <span class="at">scales =</span> <span class="st">"free_y"</span>) </span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-20-1.png" class="img-fluid" width="672"></p>
+<p>The results of the multinomial logit model are stirking. After accounting for a respondent’s partisanship, being in a social network full of Democrats lowers the probability of disapproving of Obama relative to all other categories of approval. Moreover, being in a political social network full of Democrats increases the probability of approval relative to all other categories of approval. This is one way in which you can specify a multinomial logit, extract the estimates, and use <span class="math inline">\(\texttt{ggplot}\)</span> to articulate the results.</p>
+</section>
+<section id="short-introduction-into-ggplot-add-ons-for-plotting-maps-networks" class="level2">
+<h2 class="anchored" data-anchor-id="short-introduction-into-ggplot-add-ons-for-plotting-maps-networks"><em>Short Introduction into ggplot add-ons for plotting Maps &amp; Networks</em></h2>
+<p>We can also use <span class="math inline">\(\texttt{ggplot}\)</span> to make nice maps and convey the structure of social networks. Let’s start with making a map of 2016 presidential approval by state. These data are dynamic MRP estimates derived from the 2016 CCES sample. For more information on how to estimate group-level political attitudes using dynamic MRP model estimation, see <a href="http://caughey.mit.edu/sites/default/files/documents/CaugheyWarshaw_DIRT140803.pdf">Caughey &amp; Warshaw 2015</a>.</p>
+<p>For this exercise, we need to load a shapefile into R.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the shapefile that has the data to plot maps in ggplot!</span></span>
+<span id="cb58-2"><a href="#cb58-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Let's play around with mapping</span></span>
+<span id="cb58-3"><a href="#cb58-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-4"><a href="#cb58-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the shapefile that has the data to plot maps in ggplot!</span></span>
+<span id="cb58-5"><a href="#cb58-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-6"><a href="#cb58-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(rgdal)</span>
+<span id="cb58-7"><a href="#cb58-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb58-8"><a href="#cb58-8" aria-hidden="true" tabindex="-1"></a>state_shp <span class="ot">&lt;-</span> <span class="fu">readOGR</span>(<span class="st">"/Users/caalgara/Desktop/carlos_school/PhD_UC Davis/Research/Data/American Politics/US House_District_Shape_Files/cb_2016_us_state_20m.shp"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## OGR data source with driver: ESRI Shapefile 
+## Source: "/Users/caalgara/Desktop/carlos_school/PhD_UC Davis/Research/Data/American Politics/US House_District_Shape_Files/cb_2016_us_state_20m.shp", layer: "cb_2016_us_state_20m"
+## with 52 features
+## It has 9 fields
+## Integer64 fields read as strings:  ALAND AWATER</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Let's explore the data embedded in the shape file</span></span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a><span class="fu">as_tibble</span>(state_shp<span class="sc">@</span>data) <span class="co"># Dataframe embedded in the Spatial Polygons Data Frame</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # A tibble: 52 × 9
+##    STATEFP STATENS  AFFGEOID    GEOID STUSPS NAME             LSAD  ALAND AWATER
+##    &lt;chr&gt;   &lt;chr&gt;    &lt;chr&gt;       &lt;chr&gt; &lt;chr&gt;  &lt;chr&gt;            &lt;chr&gt; &lt;chr&gt; &lt;chr&gt; 
+##  1 23      01779787 0400000US23 23    ME     Maine            00    7988… 11748…
+##  2 15      01779782 0400000US15 15    HI     Hawaii           00    1663… 11777…
+##  3 04      01779777 0400000US04 04    AZ     Arizona          00    2941… 10273…
+##  4 05      00068085 0400000US05 05    AR     Arkansas         00    1347… 29601…
+##  5 10      01779781 0400000US10 10    DE     Delaware         00    5047… 13987…
+##  6 13      01705317 0400000US13 13    GA     Georgia          00    1491… 47411…
+##  7 27      00662849 0400000US27 27    MN     Minnesota        00    2062… 18929…
+##  8 02      01785533 0400000US02 02    AK     Alaska           00    1477… 24539…
+##  9 06      01779778 0400000US06 06    CA     California       00    4035… 20466…
+## 10 11      01702382 0400000US11 11    DC     District of Col… 00    1583… 18633…
+## # ℹ 42 more rows</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a><span class="fu">as_tibble</span>(state_shp<span class="sc">@</span>data<span class="sc">$</span>NAME) <span class="co"># What type of states are in the file? We don't want territories!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # A tibble: 52 × 1
+##    value               
+##    &lt;chr&gt;               
+##  1 Maine               
+##  2 Hawaii              
+##  3 Arizona             
+##  4 Arkansas            
+##  5 Delaware            
+##  6 Georgia             
+##  7 Minnesota           
+##  8 Alaska              
+##  9 California          
+## 10 District of Columbia
+## # ℹ 42 more rows</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb64"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb64-1"><a href="#cb64-1" aria-hidden="true" tabindex="-1"></a>state_shp <span class="ot">&lt;-</span> <span class="fu">subset</span>(state_shp,state_shp<span class="sc">@</span>data<span class="sc">$</span>NAME <span class="sc">!=</span> <span class="st">"Puerto Rico"</span>)</span>
+<span id="cb64-2"><a href="#cb64-2" aria-hidden="true" tabindex="-1"></a>state_shp <span class="ot">&lt;-</span> <span class="fu">subset</span>(state_shp,state_shp<span class="sc">@</span>data<span class="sc">$</span>NAME <span class="sc">!=</span> <span class="st">"Alaska"</span>)</span>
+<span id="cb64-3"><a href="#cb64-3" aria-hidden="true" tabindex="-1"></a>state_shp <span class="ot">&lt;-</span> <span class="fu">subset</span>(state_shp,state_shp<span class="sc">@</span>data<span class="sc">$</span>NAME <span class="sc">!=</span> <span class="st">"Hawaii"</span>)</span>
+<span id="cb64-4"><a href="#cb64-4" aria-hidden="true" tabindex="-1"></a>state_shp <span class="ot">&lt;-</span> <span class="fu">subset</span>(state_shp,state_shp<span class="sc">@</span>data<span class="sc">$</span>NAME <span class="sc">!=</span> <span class="st">"District of Columbia"</span>)</span>
+<span id="cb64-5"><a href="#cb64-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-6"><a href="#cb64-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Preliminary look at our map</span></span>
+<span id="cb64-7"><a href="#cb64-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb64-8"><a href="#cb64-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(state_shp, <span class="fu">aes</span>(<span class="at">x =</span> long, <span class="at">y =</span> lat, <span class="at">group =</span> group)) <span class="sc">+</span> <span class="fu">geom_polygon</span>(<span class="at">fill =</span> <span class="st">"gray"</span>, <span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span> <span class="fu">theme_void</span>() <span class="sc">+</span> <span class="fu">coord_equal</span>() <span class="sc">+</span> <span class="fu">coord_fixed</span>(<span class="fl">1.3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-21-1.png" class="img-fluid" width="672"></p>
+<p>Now that we have successfully loaded our shapefile containing our mapping data into R, let’s merge some state presidential approval data and make a map showing the spatial variation in approval for President Barack Obama in 2016.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb65"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb65-1"><a href="#cb65-1" aria-hidden="true" tabindex="-1"></a>state_pres_approval <span class="ot">&lt;-</span> <span class="fu">read.dta13</span>(<span class="st">"/Users/caalgara/Desktop/carlos_school/PhD_UC Davis/Dissertation Project/Ch2_Electoral_Implications_Approval/MRP_Estimation/state_presidential_approval_dynamic_mrp_estimates.dta"</span>) <span class="co"># Load the data</span></span>
+<span id="cb65-2"><a href="#cb65-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb65-3"><a href="#cb65-3" aria-hidden="true" tabindex="-1"></a><span class="fu">as_tibble</span>(state_pres_approval) <span class="co"># Get a glimpse of the data structure. These are Dynamic MRP state-level estimates (see: Caughey &amp; Warshaw (2015) for technical details on the Dynamic MRP model) of presidential approval from 2008-2017. </span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # A tibble: 510 × 8
+##    param     state  year  mean     sd median q_025 q_975
+##    &lt;chr&gt;     &lt;chr&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;
+##  1 theta_bar AK     2008 0.396 0.0549  0.403 0.309 0.490
+##  2 theta_bar AK     2009 0.443 0.0403  0.449 0.376 0.495
+##  3 theta_bar AK     2010 0.403 0.0583  0.415 0.314 0.471
+##  4 theta_bar AK     2011 0.413 0.0526  0.418 0.329 0.477
+##  5 theta_bar AK     2012 0.462 0.0654  0.475 0.365 0.536
+##  6 theta_bar AK     2013 0.400 0.0451  0.411 0.330 0.457
+##  7 theta_bar AK     2014 0.403 0.0532  0.400 0.324 0.467
+##  8 theta_bar AK     2015 0.421 0.0531  0.414 0.334 0.498
+##  9 theta_bar AK     2016 0.495 0.0538  0.503 0.411 0.559
+## 10 theta_bar AK     2017 0.434 0.0482  0.443 0.368 0.512
+## # ℹ 500 more rows</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb67"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb67-1"><a href="#cb67-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Explore map making descriptives. Let's make a plot of presidential approval for December 2017.</span></span>
+<span id="cb67-2"><a href="#cb67-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-3"><a href="#cb67-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Make a percentage</span></span>
+<span id="cb67-4"><a href="#cb67-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-5"><a href="#cb67-5" aria-hidden="true" tabindex="-1"></a>state_pres_approval<span class="sc">$</span>state_pres_approval_percent <span class="ot">&lt;-</span> state_pres_approval<span class="sc">$</span>median <span class="sc">*</span> <span class="dv">100</span></span>
+<span id="cb67-6"><a href="#cb67-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb67-7"><a href="#cb67-7" aria-hidden="true" tabindex="-1"></a><span class="fu">as_tibble</span>(state_pres_approval) <span class="co"># Check to see if it worked. Clearly it did!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # A tibble: 510 × 9
+##    param     state  year  mean     sd median q_025 q_975 state_pres_approval_p…¹
+##    &lt;chr&gt;     &lt;chr&gt; &lt;dbl&gt; &lt;dbl&gt;  &lt;dbl&gt;  &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;                   &lt;dbl&gt;
+##  1 theta_bar AK     2008 0.396 0.0549  0.403 0.309 0.490                    40.3
+##  2 theta_bar AK     2009 0.443 0.0403  0.449 0.376 0.495                    44.9
+##  3 theta_bar AK     2010 0.403 0.0583  0.415 0.314 0.471                    41.5
+##  4 theta_bar AK     2011 0.413 0.0526  0.418 0.329 0.477                    41.8
+##  5 theta_bar AK     2012 0.462 0.0654  0.475 0.365 0.536                    47.5
+##  6 theta_bar AK     2013 0.400 0.0451  0.411 0.330 0.457                    41.1
+##  7 theta_bar AK     2014 0.403 0.0532  0.400 0.324 0.467                    40.0
+##  8 theta_bar AK     2015 0.421 0.0531  0.414 0.334 0.498                    41.4
+##  9 theta_bar AK     2016 0.495 0.0538  0.503 0.411 0.559                    50.3
+## 10 theta_bar AK     2017 0.434 0.0482  0.443 0.368 0.512                    44.3
+## # ℹ 500 more rows
+## # ℹ abbreviated name: ¹​state_pres_approval_percent</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb69"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb69-1"><a href="#cb69-1" aria-hidden="true" tabindex="-1"></a>approval_2016 <span class="ot">&lt;-</span> <span class="fu">subset</span>(state_pres_approval,state_pres_approval<span class="sc">$</span>year <span class="sc">==</span> <span class="dv">2016</span>) <span class="co"># Subet our data</span></span>
+<span id="cb69-2"><a href="#cb69-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-3"><a href="#cb69-3" aria-hidden="true" tabindex="-1"></a><span class="co"># Let's merge our data onto the map!</span></span>
+<span id="cb69-4"><a href="#cb69-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-5"><a href="#cb69-5" aria-hidden="true" tabindex="-1"></a>approval_2016 <span class="ot">&lt;-</span> <span class="fu">subset</span>(approval_2016,<span class="at">select=</span><span class="fu">c</span>(<span class="st">"state"</span>,<span class="st">"state_pres_approval_percent"</span>))</span>
+<span id="cb69-6"><a href="#cb69-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-7"><a href="#cb69-7" aria-hidden="true" tabindex="-1"></a>state_shp<span class="sc">@</span>data<span class="sc">$</span>id <span class="ot">&lt;-</span> <span class="fu">rownames</span>(state_shp<span class="sc">@</span>data)</span>
+<span id="cb69-8"><a href="#cb69-8" aria-hidden="true" tabindex="-1"></a>state_shp.points <span class="ot">&lt;-</span> <span class="fu">fortify</span>(state_shp, <span class="at">region=</span><span class="st">"id"</span>)</span>
+<span id="cb69-9"><a href="#cb69-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-10"><a href="#cb69-10" aria-hidden="true" tabindex="-1"></a>state_shp.df <span class="ot">&lt;-</span> <span class="fu">join</span>(state_shp.points, state_shp<span class="sc">@</span>data, <span class="at">by=</span><span class="st">"id"</span>)</span>
+<span id="cb69-11"><a href="#cb69-11" aria-hidden="true" tabindex="-1"></a>state_shp.df<span class="sc">$</span>state <span class="ot">&lt;-</span> <span class="fu">as.character</span>(state_shp.df<span class="sc">$</span>STUSPS)</span>
+<span id="cb69-12"><a href="#cb69-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-13"><a href="#cb69-13" aria-hidden="true" tabindex="-1"></a>state_shp.df <span class="ot">&lt;-</span> <span class="fu">merge</span>(state_shp.df,approval_2016,<span class="at">by=</span><span class="fu">c</span>(<span class="st">"state"</span>))</span>
+<span id="cb69-14"><a href="#cb69-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb69-15"><a href="#cb69-15" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(state_shp.df, <span class="fu">aes</span>(<span class="at">x =</span> long, <span class="at">y =</span> lat, <span class="at">group =</span> group,<span class="at">fill=</span>state_pres_approval_percent),<span class="at">color=</span><span class="st">"white"</span>) <span class="sc">+</span> <span class="fu">geom_polygon</span>(<span class="at">color =</span> <span class="st">"black"</span>) <span class="sc">+</span> <span class="fu">theme_void</span>() <span class="sc">+</span> <span class="fu">scale_fill_gradient</span>(<span class="st">"Presidential Approval"</span>,<span class="at">low =</span> <span class="st">'red'</span>, <span class="at">high =</span> <span class="st">'blue'</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"Presidential Approval in the U.S. States, 2016"</span>)  <span class="sc">+</span> <span class="fu">coord_equal</span>() <span class="sc">+</span> <span class="fu">coord_fixed</span>(<span class="fl">1.3</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-22-1.png" class="img-fluid" width="672"></p>
+<p>As one can see, we have some pretty good face validity with our MRP estimates. First, President Obama is popular where you would expect him to be in states such as California, New York, and Vermont. Moreover, he is chronically unpopular where you would expect him to be, in states such as West Virginia and Idaho.</p>
+<p>We can also use R to create social network graphs. In the following example, we will visualize the cosponsorship network on programmatic issues in the 113th United States Senate. Let’s explore our data.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb70"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb70-1"><a href="#cb70-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(network)</span>
+<span id="cb70-2"><a href="#cb70-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(igraph)</span>
+<span id="cb70-3"><a href="#cb70-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggnet)</span>
+<span id="cb70-4"><a href="#cb70-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb70-5"><a href="#cb70-5" aria-hidden="true" tabindex="-1"></a><span class="fu">as_tibble</span>(x) <span class="co"># This network data is in dyadic form, where each row indicates a pair of Senators.</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>## # A tibble: 4,802 × 43
+##    state_senator_j state_senator_i senator_j senator_i number_cosponsored_bill…¹
+##    &lt;chr&gt;           &lt;chr&gt;               &lt;int&gt;     &lt;int&gt;                     &lt;int&gt;
+##  1 AK              AL                   1898      1548                        22
+##  2 AK              AL                   1898      1049                         9
+##  3 AK              AL                   1694      1548                        28
+##  4 AK              AL                   1694      1049                        13
+##  5 AK              AR                   1898      1687                        43
+##  6 AK              AR                   1694      1701                        37
+##  7 AK              AR                   1898      1701                        54
+##  8 AK              AR                   1694      1687                        47
+##  9 AK              AZ                   1694      1633                        22
+## 10 AK              AZ                   1694       754                        27
+## # ℹ 4,792 more rows
+## # ℹ abbreviated name: ¹​number_cosponsored_bills_programmatic
+## # ℹ 38 more variables: congress &lt;int&gt;, icpsr_id_senator_i &lt;int&gt;,
+## #   NameFull_senator_i &lt;chr&gt;, Class_senator_i &lt;int&gt;, Party_senator_i &lt;int&gt;,
+## #   ComC_senator_i &lt;int&gt;, ComR_senator_i &lt;int&gt;, DW1_senator_i &lt;dbl&gt;,
+## #   Gender_senator_i &lt;int&gt;, Majority_senator_i &lt;int&gt;,
+## #   bioguide_id_senator_i &lt;chr&gt;, seniority_num_of_congresses_senator_i &lt;int&gt;, …</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb72"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb72-1"><a href="#cb72-1" aria-hidden="true" tabindex="-1"></a>adj <span class="ot">&lt;-</span> <span class="fu">graph.data.frame</span>(x[,<span class="fu">c</span>(<span class="dv">8</span>,<span class="dv">21</span>,<span class="dv">43</span>)],<span class="at">directed=</span>T) <span class="co"># Let's create a network object! What we want to extract is a dataframe where the first column is Senator i, the second column is Senator J, and the last column is a binary variable indicating</span></span>
+<span id="cb72-2"><a href="#cb72-2" aria-hidden="true" tabindex="-1"></a>adj <span class="ot">&lt;-</span> <span class="fu">get.adjacency</span>(adj,<span class="at">attr=</span><span class="st">'edge'</span>,<span class="at">sparse=</span><span class="cn">FALSE</span>) <span class="co"># Convert the edge list to an adjacency matrix</span></span>
+<span id="cb72-3"><a href="#cb72-3" aria-hidden="true" tabindex="-1"></a>x_ergm <span class="ot">&lt;-</span> <span class="fu">network</span>(adj, <span class="at">matrix.type =</span> <span class="st">"adjacency"</span>, <span class="at">ignore.eval =</span> <span class="cn">FALSE</span>,<span class="at">directed =</span> F,<span class="at">weighted =</span> F,<span class="at">names.eval=</span><span class="st">"edge"</span>) <span class="co"># Convert the adjacency matrix to a network object</span></span>
+<span id="cb72-4"><a href="#cb72-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-5"><a href="#cb72-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Now let's create some attributes and load them on the network object!</span></span>
+<span id="cb72-6"><a href="#cb72-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb72-7"><a href="#cb72-7" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> x[,<span class="fu">c</span>(<span class="dv">8</span>,<span class="dv">10</span>,<span class="dv">2</span>)]</span>
+<span id="cb72-8"><a href="#cb72-8" aria-hidden="true" tabindex="-1"></a>y1 <span class="ot">&lt;-</span> x[,<span class="fu">c</span>(<span class="dv">21</span>,<span class="dv">23</span>,<span class="dv">1</span>)]</span>
+<span id="cb72-9"><a href="#cb72-9" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(y) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"NameFull_senator"</span>,<span class="st">"Party_senator"</span>,<span class="st">"State_senator"</span>)</span>
+<span id="cb72-10"><a href="#cb72-10" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(y1) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"NameFull_senator"</span>,<span class="st">"Party_senator"</span>,<span class="st">"State_senator"</span>)</span>
+<span id="cb72-11"><a href="#cb72-11" aria-hidden="true" tabindex="-1"></a>party <span class="ot">&lt;-</span> <span class="fu">rbind</span>(y,y1)</span>
+<span id="cb72-12"><a href="#cb72-12" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(y,y1)</span>
+<span id="cb72-13"><a href="#cb72-13" aria-hidden="true" tabindex="-1"></a>party<span class="sc">$</span>Party_senator <span class="ot">&lt;-</span> <span class="fu">ifelse</span>(party<span class="sc">$</span>Party_senator <span class="sc">==</span> <span class="dv">200</span>, <span class="st">"R"</span>,<span class="fu">ifelse</span>(party<span class="sc">$</span>Party_senator <span class="sc">==</span> <span class="dv">100</span>, <span class="st">"D"</span>,<span class="cn">NA</span>))</span>
+<span id="cb72-14"><a href="#cb72-14" aria-hidden="true" tabindex="-1"></a>party <span class="ot">&lt;-</span> <span class="fu">data.table</span>(party)</span>
+<span id="cb72-15"><a href="#cb72-15" aria-hidden="true" tabindex="-1"></a>party <span class="ot">&lt;-</span>  party[, duplicates <span class="sc">:</span><span class="er">=</span> <span class="dv">1</span><span class="sc">:</span>.N , by <span class="ot">=</span> <span class="fu">c</span>(<span class="st">"NameFull_senator"</span>)]</span>
+<span id="cb72-16"><a href="#cb72-16" aria-hidden="true" tabindex="-1"></a>party <span class="ot">&lt;-</span> <span class="fu">subset</span>(party,party<span class="sc">$</span>duplicates <span class="sc">==</span> <span class="dv">1</span>)</span>
+<span id="cb72-17"><a href="#cb72-17" aria-hidden="true" tabindex="-1"></a>party <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(party)</span>
+<span id="cb72-18"><a href="#cb72-18" aria-hidden="true" tabindex="-1"></a>party<span class="sc">$</span>duplicates <span class="ot">&lt;-</span> <span class="cn">NULL</span></span>
+<span id="cb72-19"><a href="#cb72-19" aria-hidden="true" tabindex="-1"></a><span class="fu">network.vertex.names</span>(x_ergm)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<pre><code>##  [1] "Jefferson Sessions" "Richard Shelby"     "John Boozman"      
+##  [4] "Mark Pryor"         "Jeff Flake"         "John McCain"       
+##  [7] "Dianne Feinstein"   "Barbara Boxer"      "Michael Bennet"    
+## [10] "Mark Udall"         "Richard Blumenthal" "Christopher Murphy"
+## [13] "Thomas Carper"      "Chris Coons"        "Marco Rubio"       
+## [16] "Bill Nelson"        "John Isakson"       "Saxby Chambliss"   
+## [19] "Brian Schatz"       "Mazie Hirono"       "Charles Grassley"  
+## [22] "Thomas Harkin"      "James Risch"        "Michael Crapo"     
+## [25] "Richard Durbin"     "Mark Kirk"          "Daniel Coats"      
+## [28] "Joe Donnelly"       "Jerry Moran"        "Pat Roberts"       
+## [31] "Rand Paul"          "Mitch McConnell"    "David Vitter"      
+## [34] "Mary Landrieu"      "Elizabeth Warren"   "Benjamin Cardin"   
+## [37] "Barbara Mikulski"   "Susan Collins"      "Angus King"        
+## [40] "Debbie Stabenow"    "Carl Levin"         "Amy Klobuchar"     
+## [43] "Alan Franken"       "Roy Blunt"          "Claire McCaskill"  
+## [46] "Thad Cochran"       "Roger Wicker"       "Max Baucus"        
+## [49] "Jon Tester"         "Kay Hagan"          "Richard Burr"      
+## [52] "John Hoeven"        "Heidi Heitkamp"     "Deb Fischer"       
+## [55] "Mike Johanns"       "Jeanne Shaheen"     "Kelly Ayotte"      
+## [58] "Robert Menendez"    "Frank Lautenberg"   "Tom Udall"         
+## [61] "Martin Heinrich"    "Harry Reid"         "Dean Heller"       
+## [64] "Charles Schumer"    "Kirsten Gillibrand" "Robert Portman"    
+## [67] "Sherrod Brown"      "Thomas Coburn"      "James Inhofe"      
+## [70] "Ron Wyden"          "Jeff Merkley"       "Patrick Toomey"    
+## [73] "Robert Casey"       "Sheldon Whitehouse" "John Reed"         
+## [76] "Lindsey Graham"     "Tim Scott"          "Tim Johnson"       
+## [79] "John Thune"         "Lamar Alexander"    "Bob Corker"        
+## [82] "John Cornyn"        "Ted Cruz"           "Orrin Hatch"       
+## [85] "Mike Lee"           "Timothy Kaine"      "Mark Warner"       
+## [88] "Bernard Sanders"    "Patrick Leahy"      "Maria Cantwell"    
+## [91] "Patty Murray"       "Ron Johnson"        "Tammy Baldwin"     
+## [94] "John Rockefeller"   "Joe Manchin"        "Michael Enzi"      
+## [97] "John Barrasso"      "Mark Begich"        "Lisa Murkowski"</code></pre>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb74"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb74-1"><a href="#cb74-1" aria-hidden="true" tabindex="-1"></a>x_ergm<span class="sc">%v%</span><span class="st">'party'</span><span class="ot">&lt;-</span> party<span class="sc">$</span>Party_senator <span class="co"># Merge the party attributes for each Senator!</span></span>
+<span id="cb74-2"><a href="#cb74-2" aria-hidden="true" tabindex="-1"></a>x_ergm<span class="sc">%v%</span><span class="st">'state'</span><span class="ot">&lt;-</span> party<span class="sc">$</span>State_senator <span class="co"># Merge the state attributes for each Senator!</span></span>
+<span id="cb74-3"><a href="#cb74-3" aria-hidden="true" tabindex="-1"></a>x_ergm<span class="sc">%v%</span><span class="st">"color"</span> <span class="ot">=</span> <span class="fu">ifelse</span>(x_ergm<span class="sc">%v%</span><span class="st">"party"</span> <span class="sc">==</span> <span class="st">"R"</span>, <span class="st">"red"</span>, <span class="st">"blue"</span>) <span class="co"># Create color indicators!</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Now, let’s create three network graphs using various labels for our nodes!</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb75"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb75-1"><a href="#cb75-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggnet2</span>(x_ergm, <span class="at">label =</span> <span class="st">"state"</span>, <span class="at">color =</span> <span class="st">"grey15"</span>, <span class="at">label.color =</span> <span class="st">"color"</span>,<span class="at">alpha =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">0</span>, <span class="at">edge.alpha =</span> <span class="fl">0.5</span>,<span class="at">mode =</span> <span class="st">"kamadakawai"</span>,<span class="at">label.size =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"113th U.S. Senate Particularistic Cosponsorship Network"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-25-1.png" class="img-fluid" width="672"></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb76"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb76-1"><a href="#cb76-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggnet2</span>(x_ergm, <span class="at">label =</span> <span class="st">"vertex.names"</span>, <span class="at">color =</span> <span class="st">"grey15"</span>, <span class="at">label.color =</span> <span class="st">"color"</span>,<span class="at">alpha =</span> <span class="dv">0</span>, <span class="at">size =</span> <span class="dv">0</span>, <span class="at">edge.alpha =</span> <span class="fl">0.5</span>,<span class="at">mode =</span> <span class="st">"kamadakawai"</span>,<span class="at">label.size =</span> <span class="dv">3</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"113th U.S. Senate Particularistic Cosponsorship Network"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-25-2.png" class="img-fluid" width="672"></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ggnet2</span>(x_ergm, <span class="at">color =</span> <span class="st">"color"</span>, <span class="at">alpha =</span> <span class="fl">0.75</span>, <span class="at">size =</span> <span class="dv">4</span>, <span class="at">edge.alpha =</span> <span class="fl">0.5</span>,<span class="at">vjust =</span> <span class="sc">-</span><span class="fl">0.6</span>,<span class="at">mode =</span> <span class="st">"kamadakawai"</span>) <span class="sc">+</span> <span class="fu">ggtitle</span>(<span class="st">"113th U.S. Senate Particularistic Cosponsorship Network"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p><img src="ggplot_tutorial_figures/figure-html/unnamed-chunk-25-3.png" class="img-fluid" width="672"></p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Carlos Algara. Built with <a href="https://quarto.org">Quarto</a>.</p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>
